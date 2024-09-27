@@ -1,0 +1,2195 @@
+Index: src/main/java/app/english_learning_app/model/dto/WordDictionaryDto.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/WordDictionaryDto.java b/src/main/java/app/english_learning_app/model/dto/WordDictionaryDto.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/WordDictionaryDto.java	
++++ /dev/null	
+@@ -1,12 +0,0 @@
+-package app.english_learning_app.model.dto;
+-
+-import lombok.Builder;
+-import lombok.Data;
+-
+-@Builder
+-@Data
+-public class WordDictionaryDto {
+-    private String wordEng;
+-    private String wordAze;
+-
+-}
+Index: src/main/java/app/english_learning_app/model/dto/IrregularVerbDto.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/IrregularVerbDto.java b/src/main/java/app/english_learning_app/model/dto/IrregularVerbDto.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/IrregularVerbDto.java	
++++ /dev/null	
+@@ -1,13 +0,0 @@
+-package app.english_learning_app.model.dto;
+-
+-import lombok.Builder;
+-import lombok.Data;
+-
+-@Data
+-@Builder
+-public class IrregularVerbDto {
+-    private String verbEng;
+-    private String pastSimple;
+-    private String pastParticiple;
+-    private String verbTranslationAz;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/UpdateWordDictionaryDto.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/UpdateWordDictionaryDto.java b/src/main/java/app/english_learning_app/model/dto/UpdateWordDictionaryDto.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/UpdateWordDictionaryDto.java	
++++ /dev/null	
+@@ -1,10 +0,0 @@
+-package app.english_learning_app.model.dto;
+-
+-import lombok.Data;
+-
+-@Data
+-public class UpdateWordDictionaryDto {
+-    private Long id;
+-    private String wordEng;
+-    private String wordAze;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/request/UserPinRequest.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/request/UserPinRequest.java b/src/main/java/app/english_learning_app/model/dto/request/UserPinRequest.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/request/UserPinRequest.java	
++++ /dev/null	
+@@ -1,13 +0,0 @@
+-package app.english_learning_app.model.dto.request;
+-
+-import lombok.AllArgsConstructor;
+-import lombok.Data;
+-import lombok.NoArgsConstructor;
+-
+-@Data
+-@NoArgsConstructor
+-@AllArgsConstructor
+-public class UserPinRequest {
+-    private String email;
+-    private String pin;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/request/CheckOtpRequest.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/request/CheckOtpRequest.java b/src/main/java/app/english_learning_app/model/dto/request/CheckOtpRequest.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/request/CheckOtpRequest.java	
++++ /dev/null	
+@@ -1,13 +0,0 @@
+-package app.english_learning_app.model.dto.request;
+-
+-import com.fasterxml.jackson.annotation.JsonIgnore;
+-import lombok.Data;
+-
+-@Data
+-public class CheckOtpRequest {
+-
+-    private String email;
+-    private String otp;
+-    @JsonIgnore
+-    private String password;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/request/UserLoginRequest.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/request/UserLoginRequest.java b/src/main/java/app/english_learning_app/model/dto/request/UserLoginRequest.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/request/UserLoginRequest.java	
++++ /dev/null	
+@@ -1,10 +0,0 @@
+-package app.english_learning_app.model.dto.request;
+-
+-import lombok.Data;
+-
+-@Data
+-public class UserLoginRequest {
+-
+-    private String username;
+-    private String password;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/request/RefreshTokenRequest.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/request/RefreshTokenRequest.java b/src/main/java/app/english_learning_app/model/dto/request/RefreshTokenRequest.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/request/RefreshTokenRequest.java	
++++ /dev/null	
+@@ -1,8 +0,0 @@
+-package app.english_learning_app.model.dto.request;
+-
+-import lombok.Getter;
+-
+-@Getter
+-public class RefreshTokenRequest {
+-    private String refreshToken;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/request/UserRegisterRequest.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/request/UserRegisterRequest.java b/src/main/java/app/english_learning_app/model/dto/request/UserRegisterRequest.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/request/UserRegisterRequest.java	
++++ /dev/null	
+@@ -1,20 +0,0 @@
+-package app.english_learning_app.model.dto.request;
+-
+-import com.fasterxml.jackson.annotation.JsonProperty;
+-import jakarta.validation.constraints.NotNull;
+-import lombok.Data;
+-
+-@Data
+-public class UserRegisterRequest {
+-
+-
+-    private String fullName;
+-    private String username;
+-    private String password;
+-    @NotNull
+-    private String email;
+-    private String phone;
+-
+-    private String deviceId;
+-    private boolean userProOrNot;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/request/ForgetPasswordRequest.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/request/ForgetPasswordRequest.java b/src/main/java/app/english_learning_app/model/dto/request/ForgetPasswordRequest.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/request/ForgetPasswordRequest.java	
++++ /dev/null	
+@@ -1,8 +0,0 @@
+-package app.english_learning_app.model.dto.request;
+-
+-import lombok.Data;
+-
+-@Data
+-public class ForgetPasswordRequest {
+-    private String email;
+-}
+Index: src/main/java/app/english_learning_app/model/dto/request/UserRegisterByMailRequest.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/dto/request/UserRegisterByMailRequest.java b/src/main/java/app/english_learning_app/model/dto/request/UserRegisterByMailRequest.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/dto/request/UserRegisterByMailRequest.java	
++++ /dev/null	
+@@ -1,13 +0,0 @@
+-package app.english_learning_app.model.dto.request;
+-
+-
+-import lombok.Data;
+-
+-@Data
+-public class UserRegisterByMailRequest {
+-
+-    private String userName;
+-    private String email;
+-    private String password;
+-
+-}
+Index: src/main/java/app/english_learning_app/model/base/GenericResponse.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/base/GenericResponse.java b/src/main/java/app/english_learning_app/model/base/GenericResponse.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/base/GenericResponse.java	
++++ /dev/null	
+@@ -1,36 +0,0 @@
+-package app.english_learning_app.model.base;
+-
+-import com.fasterxml.jackson.annotation.JsonInclude;
+-import lombok.AllArgsConstructor;
+-import lombok.Data;
+-
+-import java.util.Collection;
+-
+-@Data
+-@AllArgsConstructor
+-public class GenericResponse {
+-
+-    private Boolean success;
+-    private String message;
+-    @JsonInclude(JsonInclude.Include.NON_NULL)
+-    private Object result;
+-    @JsonInclude(JsonInclude.Include.NON_NULL)
+-    private Collection<?> data;
+-
+-    public GenericResponse(Boolean success, String message, Object result) {
+-        this.success = success;
+-        this.message = message;
+-        this.result = result;
+-    }
+-
+-    public GenericResponse(Boolean success, String message) {
+-        this.success = success;
+-        this.message = message;
+-    }
+-
+-    public GenericResponse(Boolean success, String message, Collection<?> data) {
+-        this.success = success;
+-        this.message = message;
+-        this.data = data;
+-    }
+-}
+Index: src/main/java/app/english_learning_app/model/enumclasses/UserRole.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/model/enumclasses/UserRole.java b/src/main/java/app/english_learning_app/model/enumclasses/UserRole.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/model/enumclasses/UserRole.java	
++++ /dev/null	
+@@ -1,5 +0,0 @@
+-package app.english_learning_app.model.enumclasses;
+-
+-public enum UserRole {
+-    ROLE_USER ,ADMIN
+-}
+Index: src/main/java/app/english_learning_app/config/SwaggerConfig.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/config/SwaggerConfig.java b/src/main/java/app/english_learning_app/config/SwaggerConfig.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/config/SwaggerConfig.java	
++++ /dev/null	
+@@ -1,46 +0,0 @@
+-package app.english_learning_app.config;
+-
+-import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+-import io.swagger.v3.oas.annotations.security.SecurityScheme;
+-import io.swagger.v3.oas.models.OpenAPI;
+-import io.swagger.v3.oas.models.info.Contact;
+-import io.swagger.v3.oas.models.info.Info;
+-import io.swagger.v3.oas.models.info.License;
+-import org.springdoc.core.models.GroupedOpenApi;
+-import org.springframework.context.annotation.Bean;
+-import org.springframework.context.annotation.Configuration;
+-
+-@Configuration
+-@SecurityScheme(
+-        name = "Bearer Authentication",
+-        type = SecuritySchemeType.HTTP,
+-        bearerFormat = "JWT",
+-        scheme = "bearer"
+-)
+-public class SwaggerConfig {
+-
+-    @Bean
+-    public OpenAPI customOpenAPI() {
+-        return new OpenAPI()
+-                .info(new Info()
+-                        .title("English Learning app API")
+-                        .description("English Learning app API\"")
+-                        .version("v1")
+-                        .termsOfService("urn:http://localhost:9999/english-learning-app/")
+-                        .contact(new Contact()
+-                                .name("")
+-                                .url("")
+-                                .email(""))
+-                        .license(new License()
+-                                .name("")
+-                                .url("")));
+-    }
+-
+-    @Bean
+-    public GroupedOpenApi groupedOpenApi() {
+-        return GroupedOpenApi.builder()
+-                .group("English Learning app API")
+-                .packagesToScan("app.english_learning_app.controller")
+-                .build();
+-    }
+-}
+Index: src/main/java/app/english_learning_app/EnglishLearningAppApplication.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/EnglishLearningAppApplication.java b/src/main/java/app/english_learning_app/EnglishLearningAppApplication.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/EnglishLearningAppApplication.java	
++++ /dev/null	
+@@ -1,13 +0,0 @@
+-package app.english_learning_app;
+-
+-import org.springframework.boot.SpringApplication;
+-import org.springframework.boot.autoconfigure.SpringBootApplication;
+-
+-@SpringBootApplication
+-public class EnglishLearningAppApplication {
+-
+-	public static void main(String[] args) {
+-		SpringApplication.run(EnglishLearningAppApplication.class, args);
+-	}
+-
+-}
+Index: src/main/java/app/english_learning_app/repository/OtpRepository.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/repository/OtpRepository.java b/src/main/java/app/english_learning_app/repository/OtpRepository.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/repository/OtpRepository.java	
++++ /dev/null	
+@@ -1,17 +0,0 @@
+-package app.english_learning_app.repository;
+-
+-import app.english_learning_app.dao.entity.OtpEntity;
+-import org.springframework.data.jpa.repository.JpaRepository;
+-import org.springframework.data.jpa.repository.Query;
+-
+-import java.util.Optional;
+-
+-public interface OtpRepository extends JpaRepository<OtpEntity,Integer> {
+-    //Optional<OtpEntity> findByEmailAndStatus(String email, int status );
+-
+-    @Query("select a from OtpEntity a where a.userEntity.id=:id order by a.id desc")
+-    Optional<OtpEntity> findLastOtpByUserId(Long id);
+-
+-
+-
+-}
+Index: src/main/java/app/english_learning_app/repository/UserRepository.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/repository/UserRepository.java b/src/main/java/app/english_learning_app/repository/UserRepository.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/repository/UserRepository.java	
++++ /dev/null	
+@@ -1,17 +0,0 @@
+-package app.english_learning_app.repository;
+-
+-import app.english_learning_app.dao.entity.UserEntity;
+-import org.springframework.data.jpa.repository.JpaRepository;
+-import org.springframework.stereotype.Repository;
+-
+-import java.util.Optional;
+-
+-@Repository
+-public interface UserRepository extends JpaRepository<UserEntity ,Integer> {
+-
+-    Optional<UserEntity> findByUsernameIgnoreCase(String userName);
+-
+-    Optional<UserEntity> findByUsernameIgnoreCaseOrEmail(String userName, String email);
+-
+-    Optional<UserEntity> findByEmail(String email);
+-}
+Index: src/main/java/app/english_learning_app/repository/RefreshTokenRepository.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/repository/RefreshTokenRepository.java b/src/main/java/app/english_learning_app/repository/RefreshTokenRepository.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/repository/RefreshTokenRepository.java	
++++ /dev/null	
+@@ -1,17 +0,0 @@
+-package app.english_learning_app.repository;
+-
+-import app.english_learning_app.dao.entity.RefreshTokenEntity;
+-import app.english_learning_app.dao.entity.UserEntity;
+-import org.springframework.data.jpa.repository.JpaRepository;
+-import org.springframework.transaction.annotation.Transactional;
+-
+-import java.util.Optional;
+-
+-public interface RefreshTokenRepository extends JpaRepository<RefreshTokenEntity,Integer> {
+-
+-    Optional<RefreshTokenEntity> findRefreshTokenByToken(String token);
+-    Optional<RefreshTokenEntity> findRefreshTokenByUser(UserEntity user);
+-
+-    @Transactional
+-    int deleteRefreshTokenByUser(UserEntity user);
+-}
+Index: src/main/java/app/english_learning_app/repository/IrregularVerbRepository.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/repository/IrregularVerbRepository.java b/src/main/java/app/english_learning_app/repository/IrregularVerbRepository.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/repository/IrregularVerbRepository.java	
++++ /dev/null	
+@@ -1,7 +0,0 @@
+-package app.english_learning_app.repository;
+-
+-import app.english_learning_app.dao.entity.IrregularVerbsEntity;
+-import org.springframework.data.jpa.repository.JpaRepository;
+-
+-public interface IrregularVerbRepository extends JpaRepository<IrregularVerbsEntity,Integer> {
+-}
+Index: src/main/java/app/english_learning_app/repository/WordDictionaryRepository.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/repository/WordDictionaryRepository.java b/src/main/java/app/english_learning_app/repository/WordDictionaryRepository.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/repository/WordDictionaryRepository.java	
++++ /dev/null	
+@@ -1,7 +0,0 @@
+-package app.english_learning_app.repository;
+-
+-import app.english_learning_app.dao.entity.WordsDictionaryEntity;
+-import org.springframework.data.jpa.repository.JpaRepository;
+-
+-public interface WordDictionaryRepository extends JpaRepository<WordsDictionaryEntity,Long> {
+-}
+Index: src/main/java/app/english_learning_app/service/AppService.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/service/AppService.java b/src/main/java/app/english_learning_app/service/AppService.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/service/AppService.java	
++++ /dev/null	
+@@ -1,66 +0,0 @@
+-package app.english_learning_app.service;
+-
+-import app.english_learning_app.dao.entity.WordsDictionaryEntity;
+-import app.english_learning_app.exception.DatabaseException;
+-import app.english_learning_app.model.base.GenericResponse;
+-import app.english_learning_app.model.dto.UpdateWordDictionaryDto;
+-import app.english_learning_app.model.dto.WordDictionaryDto;
+-import app.english_learning_app.repository.IrregularVerbRepository;
+-import app.english_learning_app.repository.WordDictionaryRepository;
+-import lombok.RequiredArgsConstructor;
+-import org.springframework.beans.factory.annotation.Autowired;
+-import org.springframework.http.HttpStatus;
+-import org.springframework.stereotype.Service;
+-
+-import java.util.zip.DataFormatException;
+-
+-@Service
+-public class AppService {
+-
+-    private WordDictionaryRepository wordDictionaryRepository;
+-    private IrregularVerbRepository irregularVerbRepository;
+-
+-    @Autowired
+-    public void setIrregularVerbRepository(IrregularVerbRepository irregularVerbRepository) {
+-        this.irregularVerbRepository = irregularVerbRepository;
+-    }
+-
+-    @Autowired
+-    public void setWordDictionaryRepository(WordDictionaryRepository wordDictionaryRepository) {
+-        this.wordDictionaryRepository = wordDictionaryRepository;
+-    }
+-
+-
+-    public GenericResponse addWordToDictionary(WordDictionaryDto addWordRequest) {
+-        try {
+-            wordDictionaryRepository.save(WordsDictionaryEntity.builder().word(addWordRequest.getWordEng()).wordTranslationAz(addWordRequest.getWordAze()).build());
+-        } catch (Exception e) {
+-            return new GenericResponse(false, "Error", e.getMessage());
+-        }
+-        return new GenericResponse(true, "OK", "Successfully added");
+-    }
+-
+-
+-    public GenericResponse updateDictionary(UpdateWordDictionaryDto request) {
+-        try {
+-           WordsDictionaryEntity entity=  wordDictionaryRepository.findById(request.getId()).orElseThrow(()-> new DatabaseException(HttpStatus.NOT_FOUND.name() ,"Update edilecek data bazada movcud deyil"));
+-            entity.setWord(request.getWordEng());
+-            entity.setWordTranslationAz(request.getWordAze());
+-            wordDictionaryRepository.save(entity);
+-        } catch (Exception e) {
+-            return new GenericResponse(false, "Error", e.getMessage());
+-        }
+-        return new GenericResponse(true, "OK", "Successfully updated");
+-    }
+-
+-    public GenericResponse deleteWordFromDictionary(Long wordId) {
+-        try {
+-            WordsDictionaryEntity entity=  wordDictionaryRepository.findById(wordId).orElseThrow(()-> new DatabaseException(HttpStatus.NOT_FOUND.name() ,"Silenecek data bazada movcud deyil"));
+-
+-            wordDictionaryRepository.delete(entity);
+-        } catch (Exception e) {
+-            return new GenericResponse(false, "Error", e.getMessage());
+-        }
+-        return new GenericResponse(true, "OK", "Successfully deleted");
+-    }
+-}
+Index: src/main/java/app/english_learning_app/service/MailService.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/service/MailService.java b/src/main/java/app/english_learning_app/service/MailService.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/service/MailService.java	
++++ /dev/null	
+@@ -1,45 +0,0 @@
+-package app.english_learning_app.service;
+-
+-import jakarta.mail.internet.MimeMessage;
+-import lombok.RequiredArgsConstructor;
+-import lombok.extern.slf4j.Slf4j;
+-import org.springframework.beans.factory.annotation.Autowired;
+-import org.springframework.beans.factory.annotation.Value;
+-import org.springframework.mail.SimpleMailMessage;
+-import org.springframework.mail.javamail.JavaMailSender;
+-import org.springframework.scheduling.annotation.Async;
+-import org.springframework.stereotype.Service;
+-
+-@Service
+-@Async
+-@RequiredArgsConstructor
+-@Slf4j
+-public class MailService {
+-
+-    @Autowired
+-    private JavaMailSender emailSender;
+-    @Value("${spring.mail.username}")
+-    private String sender;
+-
+-
+-
+-
+-    public void sendEmail(String to, String subject, String body) {
+-        try {
+-
+-            SimpleMailMessage message = new SimpleMailMessage();
+-            message.setFrom(sender);
+-            message.setTo(to);
+-            message.setSubject(subject);
+-            String signature = "\n\nBest Regards,\n" +
+-                    "English learning with Farid\n";
+-
+-            message.setText(body + signature) ;
+-            emailSender.send(message);
+-            log.info("Email sent successfully!");
+-
+-        } catch (Exception ex) {
+-            log.info("Failed to send email: " + ex.getMessage());
+-        }
+-    }
+-}
+Index: src/main/java/app/english_learning_app/service/UserService.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/service/UserService.java b/src/main/java/app/english_learning_app/service/UserService.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/service/UserService.java	
++++ /dev/null	
+@@ -1,306 +0,0 @@
+-package app.english_learning_app.service;
+-
+-import app.english_learning_app.dao.entity.OtpEntity;
+-import app.english_learning_app.dao.entity.RefreshTokenEntity;
+-import app.english_learning_app.dao.entity.UserEntity;
+-import app.english_learning_app.model.base.GenericResponse;
+-import app.english_learning_app.model.dto.request.*;
+-import app.english_learning_app.model.enumclasses.UserRole;
+-import app.english_learning_app.repository.OtpRepository;
+-import app.english_learning_app.repository.RefreshTokenRepository;
+-import app.english_learning_app.repository.UserRepository;
+-import app.english_learning_app.security.JwtUtil;
+-import app.english_learning_app.security.SecurityService;
+-import app.english_learning_app.security.UserPrincipal;
+-import lombok.AllArgsConstructor;
+-import lombok.RequiredArgsConstructor;
+-import lombok.extern.slf4j.Slf4j;
+-import org.springframework.beans.factory.annotation.Value;
+-import org.springframework.cglib.core.Local;
+-import org.springframework.http.HttpStatus;
+-import org.springframework.http.ResponseEntity;
+-import org.springframework.security.crypto.password.PasswordEncoder;
+-import org.springframework.stereotype.Service;
+-
+-import java.time.LocalDateTime;
+-import java.time.ZoneId;
+-import java.time.ZonedDateTime;
+-import java.util.*;
+-
+-@Service
+-@RequiredArgsConstructor
+-@Slf4j
+-public class UserService implements IUserService {
+-
+-    @Value("${application.security.authentication.jwt.refresh-token-validity-in-milliseconds}")
+-    private Long refreshTokenValidity;
+-    public final UserRepository userRepository;
+-    private final PasswordEncoder passwordEncoder;
+-    private final JwtUtil jwtUtil;
+-    private final SecurityService securityService;
+-    private final OtpRepository otpRepository;
+-    private final RefreshTokenRepository refreshTokenRepository;
+-    private final MailService mailService;
+-
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> registerUser(UserRegisterByMailRequest userRegisterRequest) {
+-        String fullName = userRegisterRequest.getEmail();
+-        fullName = fullName.substring(0 ,fullName.length() - (fullName.length()- fullName.indexOf("@")));
+-        try {
+-            log.info(userRegisterRequest.toString());
+-            Optional<UserEntity> user = userRepository
+-                    .findByUsernameIgnoreCaseOrEmail(userRegisterRequest.getUserName(), userRegisterRequest.getEmail());
+-            if (user.isPresent())
+-                return ResponseEntity.status(HttpStatus.OK)
+-                        .body(new GenericResponse(false, "Bu %s istifadəçi adı və ya %s mail artıq istifadə edilmişdir!!!"
+-                                .formatted(userRegisterRequest.getUserName(), userRegisterRequest.getEmail())));
+-
+-          UserEntity userEntity =  userRepository.save(UserEntity.builder()
+-                    .fullName(fullName)
+-                    .username(userRegisterRequest.getUserName())
+-                    .password(passwordEncoder.encode(userRegisterRequest.getPassword()))
+-                    .phone(null)
+-                    .email(userRegisterRequest.getEmail())
+-                    .role(UserRole.ROLE_USER)
+-                    .isActive(true)
+-                    .build());
+-
+-
+-            Random random = new Random();
+-            String otp = String.format("%06d", random.nextInt(10000));
+-            mailService.sendEmail(userRegisterRequest.getEmail() ,"Registry Otp" ,otp);
+-
+-            otpRepository.save(OtpEntity.builder().code(otp).insert_date(LocalDateTime.now())
+-                    .status(true).userEntity(userEntity).build());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(true, "SUCCESS"));
+-        } catch (Exception e) {
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, e.getMessage()));
+-        }
+-    }
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> checkOtp(CheckOtpRequest checkOtpRequest) {
+-        try {
+-
+-            UserEntity user = userRepository.findByEmail(checkOtpRequest.getEmail()).get();
+-            OtpEntity otpEntity = otpRepository.findLastOtpByUserId(user.getId()).get();
+-
+-          if(!otpEntity.getCode().equals(checkOtpRequest.getOtp())){
+-
+-              otpEntity.setRetryCount(otpEntity.getRetryCount()+1);
+-              otpRepository.save(otpEntity);
+-              return ResponseEntity
+-                      .status(HttpStatus.OK).body
+-                              (new GenericResponse(false,"Yanlş kod daxil edilib"));
+-          }
+-
+-
+-            return ResponseEntity
+-                    .status(HttpStatus.OK).body
+-                            (new GenericResponse(true,"SUCCESS"));
+-
+-        } catch (Exception e) {
+-            log.info(e.getMessage());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Xəta baş verdi !!!"));
+-        }
+-    }
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> login(UserLoginRequest userLoginRequest) {
+-        try {
+-            Optional<UserEntity> user = userRepository.findByUsernameIgnoreCaseOrEmail(userLoginRequest.getUsername()
+-             ,userLoginRequest.getUsername());
+-            if (user.isPresent()) {
+-                if (!user.get().isActive())
+-                    return ResponseEntity.status(HttpStatus.OK).body(
+-                            new GenericResponse(false, "Istifadəçi aktiv deyil !!!"));
+-
+-                boolean iscorrect = passwordEncoder.matches(userLoginRequest.getPassword(), user.get().getPassword());
+-                if (iscorrect) {
+-                    HashMap<String, String> resp = new HashMap<>();
+-                    String newToken = jwtUtil.generateToken(user.get());
+-                    resp.put("token", newToken);
+-                    Optional<RefreshTokenEntity> refreshTokenOpt = refreshTokenRepository.findRefreshTokenByUser(user.get());
+-                    if (refreshTokenOpt.isPresent()) {
+-                        updateToken(refreshTokenOpt.get());
+-                        resp.put("refreshtoken", refreshTokenOpt.get().getToken());
+-                    } else {
+-                        var refreshToken = refreshTokenRepository.save(
+-                                RefreshTokenEntity.builder()
+-                                        .token(UUID.randomUUID().toString())
+-                                      .user(user.get())
+-                                        .expiration(ZonedDateTime.now().plusMinutes(refreshTokenValidity))
+-                                        .build());
+-                        resp.put("refreshtoken", refreshToken.getToken());
+-                    }
+-                    return ResponseEntity.status(HttpStatus.OK).body(
+-                            new GenericResponse(true, "SUCCESS", resp));
+-                }
+-
+-            }
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Istifadəçi adı və ya parol səhvdir !!!"));
+-        } catch (Exception e) {
+-            log.info(e.getMessage());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Xəta baş verdi !!!"));
+-        }
+-    }
+-
+-//    @Override
+-//    public ResponseEntity<GenericResponse> updateUser(int id, UserUpdateRequest userUpdateRequest) {
+-//
+-//        try {
+-//            Optional<UserEntity> user = userRepository.findById(id);
+-//            user.ifPresent(u -> {
+-//                u.setFullName(userUpdateRequest.getFullname());
+-//                u.setEmail(userUpdateRequest.getEmail());
+-//                u.setPhone(userUpdateRequest.getPhone());
+-//                userRepository.save(u);
+-//            });
+-//            return ResponseEntity.status(HttpStatus.OK).body(
+-//                    new GenericResponse(true, "Məlumatlar yeniləndi"));
+-//        } catch (Exception e) {
+-//            log.info(e.getMessage());
+-//            return ResponseEntity.status(HttpStatus.OK).body(
+-//                    new GenericResponse(false, "Xəta baş verdi"));
+-//        }
+-//    }
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> getUser(int id) {
+-        try {
+-            UserPrincipal userPrincipal = (UserPrincipal) securityService.getAuthentication().getPrincipal();
+-            if (userPrincipal.getId() == id) {
+-                Optional<UserEntity> user = userRepository.findById(id);
+-                return user.map(u -> ResponseEntity.status(HttpStatus.OK).body(
+-                                new GenericResponse(true, "SUCCESS", u)))
+-                        .orElseGet(() -> ResponseEntity.status(HttpStatus.OK).body(
+-                                new GenericResponse(false, "Məlumat tapılmadı")));
+-            }
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Bu məlumat üçün hüququnuz yoxdur"));
+-        } catch (Exception e) {
+-            log.info(e.getMessage());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Texniki xəta baş verdi"));
+-        }
+-    }
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> getUsersAdmin() {
+-        try {
+-            List<UserEntity> users = userRepository.findAll();
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(true, "SUCCESS", users));
+-
+-        } catch (Exception e) {
+-            log.info(e.getMessage());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Texniki xəta baş verdi"));
+-        }
+-    }
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> forgetPassword(ForgetPasswordRequest forgetPasswordRequest) {
+-        try {
+-            Optional<UserEntity> userEntityOptional = userRepository.findByEmail(forgetPasswordRequest.getEmail());
+-            if (userEntityOptional.isEmpty())
+-                return ResponseEntity.status(HttpStatus.OK).body(
+-                        new GenericResponse(false, "İstifadəçi adı mövcud deyil!"));
+-
+-            // Update old otp
+-          //  Optional<OtpEntity> otpEntityOptional = otpRepository.findByEmailAndStatus(userEntityOptional.get().getEmail(), 0);
+-//            otpEntityOptional.ifPresent(o -> {
+-//                o.setStatus((short) 1);
+-//                otpRepository.save(o);
+-//            });
+-
+-            Random random = new Random();
+-            String otp = String.format("%06d", random.nextInt(10000));
+-            OtpEntity otpEntity = new OtpEntity();
+-            otpEntity.setCode(otp);
+-       //     otpEntity.setEmail(userEntityOptional.get().getEmail());
+-            otpEntity.setInsert_date(LocalDateTime.now());
+-        ///    otpEntity.setStatus((short) 0);
+-            otpRepository.save(otpEntity);
+-            HashMap<String, String> resp = new LinkedHashMap<>();
+-            String email = userEntityOptional.get().getEmail();
+-            resp.put("email", email);
+-            resp.put("otp", otp);
+-            mailService.sendEmail(email, "English Learning with Farid şifrə yeniləmə", "Sizin otp şifrəniz : " + otp);
+-
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(true, "SUCCESS", resp));
+-        } catch (Exception e) {
+-            log.info(e.getMessage());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Xəta baş verdi !!!"));
+-        }
+-
+-    }
+-
+-
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> refreshToken(String refreshtoken) {
+-        try {
+-            Optional<RefreshTokenEntity> refreshTokenOpt = refreshTokenRepository.findRefreshTokenByToken(refreshtoken.strip());
+-            if (!refreshTokenOpt.isPresent())
+-                return ResponseEntity.status(HttpStatus.OK).body(
+-                        new GenericResponse(false, "Refresh token %s tapılmadı".formatted(refreshtoken)));
+-            if (refreshTokenOpt.get().getExpiration().isBefore(ZonedDateTime.now(ZoneId.systemDefault()))) {
+-                refreshTokenRepository.deleteRefreshTokenByUser(refreshTokenOpt.get().getUser());
+-                return ResponseEntity.status(HttpStatus.OK).body(
+-                        new GenericResponse(false, "Refresh token %s  is expired ".formatted(refreshtoken)));
+-            }
+-
+-            HashMap<String, String> resp = new HashMap<>();
+-            String newtoken = jwtUtil.generateToken(refreshTokenOpt.get().getUser());
+-//        jwtService.generateToken(refreshTokenOpt.get().getUser());
+-            resp.put("token", newtoken);
+-            resp.put("refreshtoken", refreshtoken);
+-            updateToken(refreshTokenOpt.get());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(true, "SUCCESS", resp));
+-        } catch (Exception e) {
+-            log.info(e.getMessage());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Xəta baş verdi !!!"));
+-        }
+-
+-
+-    }
+-
+-    @Override
+-    public ResponseEntity<GenericResponse> updatePin(UserPinRequest userPinRequest) {
+-
+-        try {
+-            UserEntity user = userRepository.findByEmail(userPinRequest.getEmail()).get();
+-            user.setPin(userPinRequest.getPin());
+-            userRepository.save(user);
+-
+-
+-            mailService.sendEmail(userPinRequest.getEmail(),"Successful Register" ,"Tebrikler! Siz ugurla qeydiyyatdan kecdiniz");
+-
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(true, "Pin ugurla set olundu"));
+-
+-
+-        }catch (Exception e) {
+-            log.info(e.getMessage());
+-            return ResponseEntity.status(HttpStatus.OK).body(
+-                    new GenericResponse(false, "Xəta baş verdi !!!"));
+-        }
+-
+-    }
+-
+-    private void updateToken(RefreshTokenEntity refreshToken) {
+-        refreshToken.setExpiration(ZonedDateTime.now(ZoneId.systemDefault()).plusMinutes(refreshTokenValidity));
+-        refreshTokenRepository.save(refreshToken);
+-    }
+-}
+Index: src/main/java/app/english_learning_app/service/IUserService.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/service/IUserService.java b/src/main/java/app/english_learning_app/service/IUserService.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/service/IUserService.java	
++++ /dev/null	
+@@ -1,26 +0,0 @@
+-package app.english_learning_app.service;
+-
+-import app.english_learning_app.model.base.GenericResponse;
+-import app.english_learning_app.model.dto.request.*;
+-import org.springframework.http.ResponseEntity;
+-
+-public interface IUserService {
+-    ResponseEntity<GenericResponse> registerUser(UserRegisterByMailRequest userRegisterRequest);
+-
+-    ResponseEntity<GenericResponse> login(UserLoginRequest userLoginRequest);
+-
+-    // ResponseEntity<GenericResponse> updateUser(int id, UserUpdateRequest userUpdateRequest);
+-
+-    ResponseEntity<GenericResponse> getUser(int id);
+-
+-    ResponseEntity<GenericResponse> getUsersAdmin();
+-
+-    ResponseEntity<GenericResponse> forgetPassword(ForgetPasswordRequest forgetPasswordRequest);
+-
+-  //  ResponseEntity<GenericResponse> checkOtp(CheckOtpRequest checkOtpRequest);
+-   ResponseEntity<GenericResponse> checkOtp(CheckOtpRequest checkOtpRequest);
+-
+-    ResponseEntity<GenericResponse> refreshToken(String refreshToken);
+-    ResponseEntity<GenericResponse> updatePin(UserPinRequest userPinRequest);
+-
+-}
+Index: src/main/java/app/english_learning_app/dao/entity/OtpEntity.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/dao/entity/OtpEntity.java b/src/main/java/app/english_learning_app/dao/entity/OtpEntity.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/dao/entity/OtpEntity.java	
++++ /dev/null	
+@@ -1,31 +0,0 @@
+-package app.english_learning_app.dao.entity;
+-
+-import jakarta.persistence.*;
+-import lombok.AllArgsConstructor;
+-import lombok.Builder;
+-import lombok.Data;
+-import lombok.NoArgsConstructor;
+-
+-import java.time.LocalDateTime;
+-
+-@Data
+-@NoArgsConstructor
+-@AllArgsConstructor
+-@Builder
+-@Entity
+-@Table(name = "otp")
+-public class OtpEntity {
+-    @Id
+-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+-    private int id;
+-    private String code;
+-    @Column(name = "insertDate")
+-    private LocalDateTime insert_date;
+-    private Boolean status;
+-    private int retryCount = 0;
+-    @ManyToOne(fetch = FetchType.EAGER , cascade ={ CascadeType.PERSIST ,CascadeType.REMOVE ,CascadeType.MERGE})
+-    @JoinColumn(name = "user_id" ,referencedColumnName = "id")
+-    UserEntity userEntity;
+-
+-
+-}
+Index: src/main/java/app/english_learning_app/dao/entity/UserEntity.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/dao/entity/UserEntity.java b/src/main/java/app/english_learning_app/dao/entity/UserEntity.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/dao/entity/UserEntity.java	
++++ /dev/null	
+@@ -1,83 +0,0 @@
+-package app.english_learning_app.dao.entity;
+-
+-
+-import app.english_learning_app.model.enumclasses.UserRole;
+-import com.fasterxml.jackson.annotation.JsonIgnore;
+-import jakarta.persistence.*;
+-import lombok.AllArgsConstructor;
+-import lombok.Builder;
+-import lombok.Data;
+-import lombok.NoArgsConstructor;
+-import org.springframework.security.core.GrantedAuthority;
+-import org.springframework.security.core.authority.SimpleGrantedAuthority;
+-import org.springframework.security.core.userdetails.UserDetails;
+-
+-import java.util.Collection;
+-import java.util.List;
+-
+-@Data
+-@Builder
+-@AllArgsConstructor
+-@NoArgsConstructor
+-@Entity
+-@Table(name = "users")
+-public class UserEntity implements UserDetails {
+-    @Id
+-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+-    @Column(name = "id")
+-    private Long id;
+-    @Column(name = "user_name")
+-    private String username;
+-    @Column(name = "password")
+-    @JsonIgnore
+-    private String password;
+-    @Column(name = "full_name")
+-    private String fullName;
+-    private String email;
+-    @Column(name = "token")
+-    private String token;
+-    @Column(name = "phone")
+-    private String phone;
+-    @Column(name = "is_active")
+-    private boolean isActive;
+-
+-    @Column(name = "device_id")
+-    private String deviceId;
+-
+-    @JsonIgnore
+-    private String pin;
+-
+-    private boolean userIsProOrNot;
+-    @Enumerated(EnumType.STRING)
+-    private UserRole role;
+-
+-
+-
+-    @Override
+-    public Collection<? extends GrantedAuthority> getAuthorities(){
+-        return List.of(new SimpleGrantedAuthority(role.name()));
+-    }
+-
+-    @JsonIgnore
+-    @Override
+-    public  boolean isAccountNonExpired(){
+-        return false;
+-    }
+-
+-    @JsonIgnore
+-    @Override
+-    public boolean isAccountNonLocked(){
+-        return false;
+-    }
+-    @JsonIgnore
+-    @Override
+-    public boolean isCredentialsNonExpired(){
+-        return false;
+-    }
+-    @JsonIgnore
+-    @Override
+-    public boolean isEnabled(){
+-        return false;
+-    }
+-}
+-
+Index: src/main/java/app/english_learning_app/dao/entity/RefreshTokenEntity.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/dao/entity/RefreshTokenEntity.java b/src/main/java/app/english_learning_app/dao/entity/RefreshTokenEntity.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/dao/entity/RefreshTokenEntity.java	
++++ /dev/null	
+@@ -1,34 +0,0 @@
+-package app.english_learning_app.dao.entity;
+-
+-import jakarta.persistence.*;
+-import lombok.AllArgsConstructor;
+-import lombok.Builder;
+-import lombok.Data;
+-import lombok.NoArgsConstructor;
+-
+-import java.time.ZonedDateTime;
+-import java.util.UUID;
+-
+-@Data
+-@AllArgsConstructor
+-@NoArgsConstructor
+-@Builder
+-@Entity
+-@Table(name = "refresh_token")
+-public class RefreshTokenEntity {
+-    @Id
+-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+-    private Integer id;
+-
+-    @Builder.Default
+-    private  String uuid = UUID.randomUUID().toString();
+-
+-    @Column
+-    private String token;
+-    @Column
+-    private ZonedDateTime expiration;
+-
+-    @OneToOne
+-    @JoinColumn(nullable = false,name = "user_id")
+-    private UserEntity user;
+-}
+Index: src/main/java/app/english_learning_app/dao/entity/IrregularVerbsEntity.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/dao/entity/IrregularVerbsEntity.java b/src/main/java/app/english_learning_app/dao/entity/IrregularVerbsEntity.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/dao/entity/IrregularVerbsEntity.java	
++++ /dev/null	
+@@ -1,24 +0,0 @@
+-package app.english_learning_app.dao.entity;
+-
+-import jakarta.persistence.*;
+-import lombok.AllArgsConstructor;
+-import lombok.Builder;
+-import lombok.Data;
+-import lombok.NoArgsConstructor;
+-
+-@Entity
+-@Table(name =  "irregular_verbs")
+-@Data
+-@AllArgsConstructor
+-@NoArgsConstructor
+-@Builder
+-public class IrregularVerbsEntity {
+-
+-    @Id
+-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+-    private Integer id;
+-    private String verbEng;
+-    private String pastSimple;
+-    private String pastParticiple;
+-    private String verbTranslationAz;
+-}
+Index: src/main/java/app/english_learning_app/dao/entity/WordsDictionaryEntity.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/dao/entity/WordsDictionaryEntity.java b/src/main/java/app/english_learning_app/dao/entity/WordsDictionaryEntity.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/dao/entity/WordsDictionaryEntity.java	
++++ /dev/null	
+@@ -1,25 +0,0 @@
+-package app.english_learning_app.dao.entity;
+-
+-import com.fasterxml.jackson.annotation.JsonProperty;
+-import jakarta.persistence.*;
+-import lombok.AllArgsConstructor;
+-import lombok.Builder;
+-import lombok.Data;
+-import lombok.NoArgsConstructor;
+-
+-@Entity
+-@Table(name = "words_dictionary")
+-@Data
+-@AllArgsConstructor
+-@NoArgsConstructor
+-@Builder
+-public class WordsDictionaryEntity {
+-
+-    @Id
+-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+-    private Long id;
+-
+-    @JsonProperty(value = "wordEng")
+-    private String word;
+-    private String wordTranslationAz;
+-}
+Index: src/main/java/app/english_learning_app/controller/UserController.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/controller/UserController.java b/src/main/java/app/english_learning_app/controller/UserController.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/controller/UserController.java	
++++ /dev/null	
+@@ -1,73 +0,0 @@
+-package app.english_learning_app.controller;
+-
+-import app.english_learning_app.model.dto.request.*;
+-import app.english_learning_app.service.IUserService;
+-import io.swagger.v3.oas.annotations.Operation;
+-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+-import lombok.RequiredArgsConstructor;
+-import org.springframework.http.ResponseEntity;
+-import org.springframework.web.bind.annotation.*;
+-
+-@RestController
+-@RequiredArgsConstructor
+-public class UserController {
+-
+-    private final IUserService iUserService;
+-
+-    @Operation(summary = "You can login", description = "This method is used to login to portal.")
+-    @PostMapping("/login")
+-    public ResponseEntity<?> login(@RequestBody UserLoginRequest userLoginRequest) {
+-
+-        return iUserService.login(userLoginRequest);
+-    }
+-
+-    @Operation(summary = "You can register", description = "This method is used to register to portal.")
+-    @PostMapping("/register")
+-    public ResponseEntity<?> register(@RequestBody UserRegisterByMailRequest userRegisterRequest) {
+-
+-        return iUserService.registerUser(userRegisterRequest);
+-    }
+-
+-
+-    @Operation(summary = "Set pin")
+-    @PutMapping("/set-pin")
+-    public ResponseEntity<?> updatePin(@RequestBody UserPinRequest userPinRequest){
+-        return iUserService.updatePin(userPinRequest);
+-    }
+-
+-//    @SecurityRequirement(name = "Bearer Authentication")
+-//    @Operation(summary = "This method is used to update user info")
+-//    @PutMapping("/user")
+-//    public ResponseEntity<?> updateUser(@RequestParam int id, @RequestBody UserUpdateRequest userUpdateRequest) {
+-//
+-//        return iUserService.updateUser(id, userUpdateRequest);
+-//    }
+-
+-
+-//    @SecurityRequirement(name = "Bearer Authentication")
+-//    @Operation(summary = "This method is used to get user bu user id")
+-//    @GetMapping("/user")
+-//    public ResponseEntity<?> getUser(@RequestParam int id) {
+-//
+-//        return iUserService.getUser(id);
+-//    }
+-
+-    @Operation(summary = "This method is used to send otp to the specified mail")
+-    @PostMapping("/forgetpassword")
+-    public ResponseEntity<?> forgetPassword(@RequestBody ForgetPasswordRequest forgetPasswordRequest) {
+-
+-        return iUserService.forgetPassword(forgetPasswordRequest);
+-    }
+-
+-    @Operation(summary = "This method is used to check otp")
+-    @PostMapping("/checkotp")
+-    public ResponseEntity<?> checkOtp(@RequestBody CheckOtpRequest checkOtpRequest) {
+-
+-        return iUserService.checkOtp(checkOtpRequest);
+-    }
+-
+-    @PostMapping("/refreshtoken")
+-    public ResponseEntity<?> refreshToken(@RequestBody RefreshTokenRequest refreshTokenRequest) {
+-        return iUserService.refreshToken(refreshTokenRequest.getRefreshToken());
+-    }
+-}
+Index: src/main/java/app/english_learning_app/controller/AdminController.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/controller/AdminController.java b/src/main/java/app/english_learning_app/controller/AdminController.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/controller/AdminController.java	
++++ /dev/null	
+@@ -1,43 +0,0 @@
+-package app.english_learning_app.controller;
+-
+-import app.english_learning_app.model.base.GenericResponse;
+-import app.english_learning_app.model.dto.UpdateWordDictionaryDto;
+-import app.english_learning_app.model.dto.WordDictionaryDto;
+-import app.english_learning_app.service.AppService;
+-import app.english_learning_app.service.MailService;
+-import lombok.RequiredArgsConstructor;
+-import org.springframework.beans.factory.annotation.Autowired;
+-import org.springframework.http.HttpStatus;
+-import org.springframework.http.ResponseEntity;
+-import org.springframework.web.bind.annotation.*;
+-
+-@RestController
+-@RequestMapping("/api/v1/admin/")
+-@RequiredArgsConstructor
+-public class AdminController {
+-
+-    private final AppService appService;
+-
+-    @Autowired
+-    private MailService mailService;
+-    @PostMapping("add-word")
+-    public ResponseEntity addWordToDictionary( @RequestBody WordDictionaryDto request){
+-     GenericResponse response  =  appService.addWordToDictionary(request);
+-         return new ResponseEntity(response,HttpStatus.ACCEPTED);
+-    }
+-
+-    @PutMapping("update-word")
+-    public ResponseEntity updateDictionary( @RequestBody UpdateWordDictionaryDto request){
+-        GenericResponse response  =  appService.updateDictionary(request);
+-        return new ResponseEntity(response,HttpStatus.ACCEPTED);
+-    }
+-
+-    @DeleteMapping("delete-word")
+-    public ResponseEntity deleteWordFromDictionary(@RequestParam("word-id") Long id){
+-        return new ResponseEntity(appService.deleteWordFromDictionary(id) ,HttpStatus.ACCEPTED);
+-    }
+-
+-
+-
+-
+-}
+Index: src/main/java/app/english_learning_app/controller/FileConvertingController.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/controller/FileConvertingController.java b/src/main/java/app/english_learning_app/controller/FileConvertingController.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/controller/FileConvertingController.java	
++++ /dev/null	
+@@ -1,47 +0,0 @@
+-package app.english_learning_app.controller;
+-
+-import org.springframework.web.bind.annotation.GetMapping;
+-import org.springframework.web.bind.annotation.RequestParam;
+-import org.springframework.web.bind.annotation.RestController;
+-
+-import java.io.File;
+-import java.io.FileInputStream;
+-import java.io.FileNotFoundException;
+-import java.io.IOException;
+-import java.nio.file.DirectoryStream;
+-import java.nio.file.Files;
+-import java.nio.file.Path;
+-import java.nio.file.Paths;
+-import java.util.ArrayList;
+-import java.util.Base64;
+-import java.util.List;
+-
+-@RestController
+-public class FileConvertingController {
+-
+-
+-    @GetMapping("/get-all-list")
+-    public List<Path>  getAllListOfMp3Files() throws IOException {
+-        Path directory = Paths.get("C:\\Users\\UX325EA\\Music");
+-        List<Path> list = new ArrayList<>();
+-        try (DirectoryStream<Path> stream = Files.newDirectoryStream(directory)) {
+-            for (Path path:stream
+-                 ) {
+-                list.add(path);
+-            }
+-
+-        }
+-        return list;
+-    }
+-
+-
+-    @GetMapping("/get-base-64")
+-    public String getBase64FormOfMp3(@RequestParam  String fileName) throws IOException {
+-        File file = new File("C:\\Users\\UX325EA\\Music\\"+fileName);
+-        FileInputStream fis = new FileInputStream(file);
+-        byte[] bytes = new byte[(int) file.length()];
+-        fis.read(bytes);
+-        fis.close();
+-        return Base64.getEncoder().encodeToString(bytes);
+-    }
+-}
+Index: src/main/java/app/english_learning_app/security/JwtUtil.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/security/JwtUtil.java b/src/main/java/app/english_learning_app/security/JwtUtil.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/security/JwtUtil.java	
++++ /dev/null	
+@@ -1,95 +0,0 @@
+-package app.english_learning_app.security;
+-
+-import app.english_learning_app.dao.entity.UserEntity;
+-import io.jsonwebtoken.*;
+-import io.jsonwebtoken.security.SignatureException;
+-import org.springframework.beans.factory.annotation.Value;
+-import org.springframework.security.authentication.BadCredentialsException;
+-import org.springframework.security.core.GrantedAuthority;
+-import org.springframework.security.core.authority.SimpleGrantedAuthority;
+-import org.springframework.stereotype.Service;
+-
+-import java.util.*;
+-import java.util.stream.Collectors;
+-
+-@Service
+-public class JwtUtil {
+-    private String secret;
+-    private int jwtExpirationInMs;
+-    private int refreshExpirationDateInMs;
+-
+-    @Value("${application.security.authentication.jwt.secret}")
+-    public void setSecret(String secret) {
+-        this.secret = secret;
+-    }
+-
+-    @Value("${application.security.authentication.jwt.access-token-validity-in-milliseconds}")
+-    public void setJwtExpirationInMs(int jwtExpirationInMs) {
+-        this.jwtExpirationInMs = jwtExpirationInMs;
+-    }
+-
+-    @Value("${application.security.authentication.jwt.refresh-token-validity-in-milliseconds}")
+-    public void setRefreshExpirationDateInMs(int refreshExpirationDateInMs) {
+-        this.refreshExpirationDateInMs = refreshExpirationDateInMs;
+-    }
+-
+-    public String generateToken(UserEntity userDetails) {
+-        Map<String, Object> claims = new HashMap<>();
+-
+-        Collection<? extends GrantedAuthority> roles = userDetails.getAuthorities();
+-        claims.put("userId",userDetails.getId());
+-        claims.put("roles", roles);
+-        if (roles.contains(new SimpleGrantedAuthority("ROLE_ADMIN"))) {
+-            claims.put("isAdmin", true);
+-        }
+-
+-
+-        return doGenerateToken(claims, userDetails.getUsername());
+-    }
+-
+-    private String doGenerateToken(Map<String, Object> claims, String subject) {
+-        return Jwts.builder().setClaims(claims).setSubject(subject)
+-                .setIssuedAt(new Date(System.currentTimeMillis()))
+-                .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationInMs))
+-                .signWith(SignatureAlgorithm.HS512, secret).compact();
+-
+-    }
+-
+-    public String doGenerateRefreshToken(Map<String, Object> claims, String subject) {
+-
+-        return Jwts.builder().setClaims(claims).setSubject(subject).setIssuedAt(new Date(System.currentTimeMillis()))
+-                .setExpiration(new Date(System.currentTimeMillis() + refreshExpirationDateInMs))
+-                .signWith(SignatureAlgorithm.HS512, secret).compact();
+-
+-    }
+-
+-    public boolean validateToken(String authToken) {
+-        try {
+-            Jws<Claims> claims = Jwts.parser().setSigningKey(secret).parseClaimsJws(authToken);
+-            return true;
+-        } catch (SignatureException | MalformedJwtException | UnsupportedJwtException | IllegalArgumentException ex) {
+-            throw new BadCredentialsException("INVALID_CREDENTIALS", ex);
+-        } catch (ExpiredJwtException ex) {
+-            throw new BadCredentialsException("TOKEN EXPIRED", ex);
+-        }
+-    }
+-
+-    public String getUsernameFromToken(String token) {
+-        Claims claims = Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody();
+-        return claims.getSubject();
+-
+-    }
+-
+-    public Set<SimpleGrantedAuthority> getRolesFromToken(String token) {
+-        Claims claims = Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody();
+-        System.out.println(claims.get("roles"));
+-
+-        List<Map<String,String>> authorities = (List<Map<String, String>>) claims.get("roles");
+-
+-        Set<SimpleGrantedAuthority> simpleGrantedAuthorities = authorities.stream()
+-                .map(m -> new SimpleGrantedAuthority(m.get("authority")))
+-                .collect(Collectors.toSet());
+-        return simpleGrantedAuthorities;
+-
+-    }
+-}
+Index: src/main/java/app/english_learning_app/security/UserPrincipal.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/security/UserPrincipal.java b/src/main/java/app/english_learning_app/security/UserPrincipal.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/security/UserPrincipal.java	
++++ /dev/null	
+@@ -1,58 +0,0 @@
+-package app.english_learning_app.security;
+-
+-import lombok.Data;
+-import org.springframework.security.core.GrantedAuthority;
+-import org.springframework.security.core.userdetails.UserDetails;
+-
+-import java.util.Collection;
+-@Data
+-public class UserPrincipal implements UserDetails {
+-    private Integer id;
+-    private String user_name;
+-    private String password;
+-    private String role;
+-    private String full_name;
+-    private String email;
+-    private String token;
+-    private Collection<? extends GrantedAuthority> authorities;
+-
+-
+-
+-    @Override
+-    public Collection<? extends GrantedAuthority> getAuthorities() {
+-        return this.authorities;
+-    }
+-    public void setAuthorities(Collection<? extends GrantedAuthority> authorities) {
+-        this.authorities = authorities;
+-    }
+-
+-    @Override
+-    public String getPassword() {
+-        return this.password;
+-    }
+-
+-    @Override
+-    public String getUsername() {
+-        return this.user_name;
+-    }
+-
+-    @Override
+-    public boolean isAccountNonExpired() {
+-        return true;
+-    }
+-
+-    @Override
+-    public boolean isAccountNonLocked() {
+-        return true;
+-    }
+-
+-    @Override
+-    public boolean isCredentialsNonExpired() {
+-        return true;
+-    }
+-
+-    @Override
+-    public boolean isEnabled() {
+-        return true;
+-    }
+-}
+Index: src/main/java/app/english_learning_app/security/SecurityConfig.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/security/SecurityConfig.java b/src/main/java/app/english_learning_app/security/SecurityConfig.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/security/SecurityConfig.java	
++++ /dev/null	
+@@ -1,101 +0,0 @@
+-package app.english_learning_app.security;
+-
+-import lombok.RequiredArgsConstructor;
+-import org.springframework.beans.factory.annotation.Autowired;
+-import org.springframework.context.annotation.Bean;
+-import org.springframework.context.annotation.Configuration;
+-import org.springframework.security.authentication.AuthenticationProvider;
+-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+-import org.springframework.security.crypto.password.PasswordEncoder;
+-import org.springframework.security.web.SecurityFilterChain;
+-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+-import org.springframework.web.bind.annotation.CrossOrigin;
+-import org.springframework.web.cors.CorsConfiguration;
+-import org.springframework.web.cors.CorsConfigurationSource;
+-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+-
+-import java.util.Arrays;
+-
+-
+-@Configuration
+-@EnableWebSecurity
+-@CrossOrigin
+-public class SecurityConfig {
+-
+-    @Autowired
+-    private  JwtAuthenticationFilter authenticationFilter;
+-
+-    @Autowired
+-    private JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
+-
+-
+-
+-    private static final String[] AUTH_WHITELIST = {
+-            "/swagger-resources/**",
+-            "/swagger-ui.html/**",
+-            "/swagger-ui/**",
+-            "/v3/api-docs/**",
+-            "/v2/api-docs",
+-            "/webjars/**",
+-            "/register",
+-            "/checkotp",
+-            "/set-pin",
+-            "/login",
+-            "/get-base-64/**"
+-            ,"/get-all-list" ,"/api/v1/admin/send-sms"
+-
+-    };
+-//    @Bean
+-//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+-//        http
+-//                .authorizeHttpRequests((auth) -> auth
+-//                        .requestMatchers(AUTH_WHITELIST).permitAll()
+-//
+-//                ).csrf(AbstractHttpConfigurer::disable).authenticationProvider(authenticationProvider)
+-//                .addFilterBefore(authenticationFilter , UsernamePasswordAuthenticationFilter.class)
+-//                .exceptionHandling().authenticationEntryPoint(jwtAuthenticationEntryPoint)
+-//                ;
+-//
+-//
+-//        return http.build();
+-//    }
+-
+-    @Bean
+-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+-        http
+-                .csrf().disable()
+-                .authorizeHttpRequests()
+-              //  .requestMatchers("/exam-ws/v1/admin/**").hasAnyRole("ADMIN")
+-                .requestMatchers(AUTH_WHITELIST).permitAll()
+-                .anyRequest().authenticated()
+-                .and().cors().configurationSource(corsConfigurationSource())
+-                .and().addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class)
+-                .exceptionHandling().authenticationEntryPoint(jwtAuthenticationEntryPoint)
+-        ;
+-
+-        return http.build();
+-    }
+-
+-    @Bean
+-    public CorsConfigurationSource corsConfigurationSource() {
+-        final CorsConfiguration configuration = new CorsConfiguration();
+-        configuration.setAllowedOrigins(Arrays.asList("*"));
+-        configuration.setAllowedMethods(Arrays.asList("HEAD", "GET", "POST", "PUT", "DELETE", "PATCH"));
+-        configuration.setAllowCredentials(false);
+-        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Cache-Control", "Content-Type", "authorization", "Authorization", "content-type", "x-auth-token", "csrf-token"));
+-        final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+-        source.registerCorsConfiguration("/**", configuration);
+-        return source;
+-    }
+-
+-
+-//    @Bean
+-//    public PasswordEncoder passwordEncoder() {
+-//        return new BCryptPasswordEncoder();
+-//    }
+-
+-
+-}
+Index: src/main/java/app/english_learning_app/security/SecurityService.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/security/SecurityService.java b/src/main/java/app/english_learning_app/security/SecurityService.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/security/SecurityService.java	
++++ /dev/null	
+@@ -1,32 +0,0 @@
+-package app.english_learning_app.security;
+-
+-import org.springframework.security.core.Authentication;
+-import org.springframework.security.core.context.SecurityContextHolder;
+-import org.springframework.stereotype.Service;
+-
+-import java.util.Objects;
+-@Service
+-public class SecurityService {
+-
+-
+-    public Authentication getAuthentication() {
+-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+-        if (Objects.isNull(authentication))
+-            throw new IllegalArgumentException("Authentication is null");
+-
+-        return authentication;
+-    }
+-
+-    public UserPrincipal getUserPrincipal() {
+-        Authentication authentication = getAuthentication();
+-        return getUserPrincipal(authentication);
+-    }
+-
+-
+-    public UserPrincipal getUserPrincipal(Authentication authentication) {
+-        UserPrincipal userPrincipal = (UserPrincipal) authentication.getPrincipal();
+-        if (userPrincipal == null)
+-            throw new IllegalArgumentException("Authentication has no user id");
+-        return userPrincipal;
+-    }
+-}
+Index: src/main/java/app/english_learning_app/security/ApplicationConfig.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/security/ApplicationConfig.java b/src/main/java/app/english_learning_app/security/ApplicationConfig.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/security/ApplicationConfig.java	
++++ /dev/null	
+@@ -1,42 +0,0 @@
+-package app.english_learning_app.security;
+-
+-import app.english_learning_app.repository.UserRepository;
+-import lombok.RequiredArgsConstructor;
+-import org.springframework.context.annotation.Bean;
+-import org.springframework.context.annotation.Configuration;
+-import org.springframework.security.authentication.AuthenticationManager;
+-import org.springframework.security.authentication.AuthenticationProvider;
+-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+-import org.springframework.security.core.userdetails.UserDetailsService;
+-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+-import org.springframework.security.crypto.password.PasswordEncoder;
+-
+-@Configuration
+-@RequiredArgsConstructor
+-public class ApplicationConfig {
+-
+-    private final UserRepository repository;
+-
+-    @Bean
+-    public UserDetailsService userDetailsService(){
+-        return username -> repository.findByEmail(username).orElseThrow(()-> new RuntimeException("no email found"));
+-    };
+-
+-    @Bean
+-    public AuthenticationProvider authenticationProvider(){
+-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+-        authProvider.setUserDetailsService(userDetailsService());
+-        authProvider.setPasswordEncoder(passwordEncoder());
+-        return  authProvider;
+-    }
+-    @Bean
+-    public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+-        return configuration.getAuthenticationManager();
+-    }
+-
+-    @Bean
+-    public PasswordEncoder passwordEncoder() {
+-        return new BCryptPasswordEncoder();
+-    }
+-}
+Index: src/main/java/app/english_learning_app/security/JwtAuthenticationFilter.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/security/JwtAuthenticationFilter.java b/src/main/java/app/english_learning_app/security/JwtAuthenticationFilter.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/security/JwtAuthenticationFilter.java	
++++ /dev/null	
+@@ -1,92 +0,0 @@
+-package app.english_learning_app.security;
+-
+-import io.jsonwebtoken.Claims;
+-import io.jsonwebtoken.Jws;
+-import io.jsonwebtoken.Jwts;
+-import jakarta.servlet.FilterChain;
+-import jakarta.servlet.ServletException;
+-import jakarta.servlet.http.HttpServletRequest;
+-import jakarta.servlet.http.HttpServletResponse;
+-import lombok.NonNull;
+-import lombok.RequiredArgsConstructor;
+-import org.springframework.beans.factory.annotation.Autowired;
+-import org.springframework.beans.factory.annotation.Value;
+-import org.springframework.security.authentication.BadCredentialsException;
+-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+-import org.springframework.security.core.context.SecurityContextHolder;
+-import org.springframework.security.core.userdetails.UserDetails;
+-import org.springframework.security.core.userdetails.UserDetailsService;
+-import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+-import org.springframework.stereotype.Component;
+-import org.springframework.util.StringUtils;
+-import org.springframework.web.filter.OncePerRequestFilter;
+-
+-import java.io.IOException;
+-
+-@Component
+-public class JwtAuthenticationFilter extends OncePerRequestFilter {
+-
+-    private  JwtUtil jwtTokenUtil;
+-    private String secret;
+-
+-    @Autowired
+-    public void setJwtTokenUtil(JwtUtil jwtTokenUtil) {
+-        this.jwtTokenUtil = jwtTokenUtil;
+-    }
+-
+-    @Value("${application.security.authentication.jwt.secret}")
+-    public void setSecret(String secret) {
+-        this.secret = secret;
+-    }
+-
+-    @Override
+-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+-        try {
+-
+-            String jwtToken = getJWTFromRequest(request);
+-            String authHeader = request.getHeader("Authorization");
+-
+-            if (StringUtils.hasText(jwtToken) && jwtTokenUtil.validateToken(jwtToken)) {
+-                Jws<Claims> claimsJws = Jwts.parser()
+-                        .setSigningKey(secret)
+-                        .parseClaimsJws(jwtToken);
+-                Claims body = claimsJws.getBody();
+-
+-
+-                UserPrincipal userDetails = new UserPrincipal();
+-                userDetails.setId((int) body.get("userId"));
+-                userDetails.setEmail((String) body.get("email"));
+-                userDetails.setRole((String) body.get("role"));
+-                userDetails.setAuthorities(jwtTokenUtil.getRolesFromToken(jwtToken));
+-                userDetails.setToken(authHeader);
+-
+-                UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(
+-                        userDetails, null, userDetails.getAuthorities());
+-
+-                // After setting the Authentication in the context, we specify
+-                // that the current user is authenticated. So it passes the
+-                // Spring Security Configurations successfully.
+-                SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
+-
+-            } else {
+-                System.out.println("Cannot set the Security Context");
+-            }
+-        }
+-
+-        catch (
+-                BadCredentialsException ex) {
+-            request.setAttribute("exception", ex);
+-        }
+-        filterChain.doFilter(request, response);
+-
+-
+-    }
+-    private String getJWTFromRequest(HttpServletRequest request){
+-        String bearerToken = request.getHeader("Authorization" ) ;
+-        if(StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
+-            return bearerToken.substring(7);
+-        }
+-        return null;
+-
+-    }
+-}
+Index: src/main/java/app/english_learning_app/security/JwtAuthenticationEntryPoint.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/security/JwtAuthenticationEntryPoint.java b/src/main/java/app/english_learning_app/security/JwtAuthenticationEntryPoint.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/security/JwtAuthenticationEntryPoint.java	
++++ /dev/null	
+@@ -1,51 +0,0 @@
+-package app.english_learning_app.security;
+-
+-import com.fasterxml.jackson.databind.ObjectMapper;
+-import jakarta.servlet.http.HttpServletRequest;
+-import jakarta.servlet.http.HttpServletResponse;
+-import org.springframework.http.MediaType;
+-import org.springframework.security.core.AuthenticationException;
+-import org.springframework.security.web.AuthenticationEntryPoint;
+-import org.springframework.stereotype.Component;
+-
+-import java.io.IOException;
+-import java.util.Collections;
+-
+-
+-
+-
+-    @Component
+-    public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
+-
+-        @Override
+-        public void commence(HttpServletRequest request, HttpServletResponse response,
+-                             AuthenticationException authException) throws IOException {
+-
+-            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+-            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+-
+-            Exception exception = (Exception) request.getAttribute("exception");
+-
+-            String message;
+-
+-            if (exception != null) {
+-
+-                byte[] body = new ObjectMapper().writeValueAsBytes(Collections.singletonMap("cause", exception.toString()));
+-
+-                response.getOutputStream().write(body);
+-
+-            } else {
+-
+-                if (authException.getCause() != null) {
+-                    message = authException.getCause().toString() + " " + authException.getMessage();
+-                } else {
+-                    message = authException.getMessage();
+-                }
+-
+-                byte[] body = new ObjectMapper().writeValueAsBytes(Collections.singletonMap("error", message));
+-
+-                response.getOutputStream().write(body);
+-            }
+-        }
+-
+-    }
+Index: src/main/java/app/english_learning_app/exception/DatabaseException.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/exception/DatabaseException.java b/src/main/java/app/english_learning_app/exception/DatabaseException.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/exception/DatabaseException.java	
++++ /dev/null	
+@@ -1,19 +0,0 @@
+-package app.english_learning_app.exception;
+-
+-import lombok.AllArgsConstructor;
+-import lombok.Data;
+-import lombok.NoArgsConstructor;
+-
+-@Data
+-@AllArgsConstructor
+-public class DatabaseException extends RuntimeException{
+-
+-    String errCode;
+-    private String errMessage;
+-
+-    public DatabaseException(String message,String errCode, String errMessage) {
+-        super(message);
+-        this.errCode = errCode;
+-        this.errMessage = errMessage;
+-    }
+-}
+Index: src/main/java/app/english_learning_app/exception/GlobalExceptionHandler.java
+===================================================================
+diff --git a/src/main/java/app/english_learning_app/exception/GlobalExceptionHandler.java b/src/main/java/app/english_learning_app/exception/GlobalExceptionHandler.java
+deleted file mode 100644
+--- a/src/main/java/app/english_learning_app/exception/GlobalExceptionHandler.java	
++++ /dev/null	
+@@ -1,25 +0,0 @@
+-package app.english_learning_app.exception;
+-
+-import app.english_learning_app.model.base.GenericResponse;
+-import lombok.extern.slf4j.Slf4j;
+-import org.springframework.http.HttpStatus;
+-import org.springframework.http.ResponseEntity;
+-import org.springframework.web.bind.annotation.ControllerAdvice;
+-import org.springframework.web.bind.annotation.ExceptionHandler;
+-import org.springframework.web.bind.annotation.RestControllerAdvice;
+-import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+-
+-@RestControllerAdvice
+-@ControllerAdvice
+-@Slf4j
+-public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
+-
+-
+-    @ExceptionHandler({Exception.class})
+-    public ResponseEntity<GenericResponse> handleGeneralException(DatabaseException ex) {
+-        log.error("GlobalExceptionHandler catched internal exception: ", ex);
+-        return ResponseEntity.status(HttpStatus.OK).body(
+-                new GenericResponse(false, "Error happened during internal processing", ex.getMessage()));
+-
+-    }
+-}
+Index: src/main/resources/application.properties
+===================================================================
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+deleted file mode 100644
+--- a/src/main/resources/application.properties	
++++ /dev/null	
+@@ -1,39 +0,0 @@
+-spring.application.name=english-learning-app
+-server.servlet.context-path=/english-learning-app
+-#external.config.location=/C:/Users/eng-app-config.properties
+-#spring.config.import=${external.config.location}
+-
+-
+-#server details
+-server.port=9999
+-
+-#datasource details
+-spring.datasource.url=jdbc:postgresql://localhost:5432/postgres
+-spring.datasource.username=postgres
+-spring.datasource.password=post123
+-
+-
+-
+-#jwt
+-application.security.authentication.jwt.secret=${JWT_SECRET:TTllwdw45MIIEpAIBAAKCAQEAsY9wY6rwdql0GCPFxu7eEypLC8TkDQHgaFlmP5QBf7Il4/8/ogTrT1cLF/fMrfhoJrPeZWjzP6NmaxttCUcki8JSbmaxdYNnIPHsPFvqr1DlpvikdKiG5lkKS27E9uUQ1XmeXh9Vhn9QwLQyXl5bbbjlDewiCzB/MuKlbuuxFsb7ZPpBD+rE69efUfTu8dZPa5QzTugqxqAe9q2soLPxYyh91BGjVGWMN9wwWnM+WaQ9IehuQko7drlvJRVhPow9zvzTanaJckn02+Ubj5+LFQ8yYNe/PQQSS+noaQtmCqRfVhL161F6yivj16EuYJhkUn3TQQTbDhSU3CcdMcX5lQIDAQABAoIBABXGVm0SmHyk2UTgli+IOZm2FQ/zbFggA8ooNH7Vgr2LNlRYiBAxdD39mbGtxN8M2JDue/aJwVLrkfLOoTeDDvtIsF0zoM2deLc0k9jvGL+5NwCb+2cHB8wV3UpU4ji47LCRQpeeVhmxYVDQiGDER4gUJZroe2BN6TtvSgRpSQVW2z6Fd26e3ywHchDZBm/Uj5piXbbUaNVngy/SehiGD9ETCkeFkHyjCETOS1ot4hpN6j7ovyZQdDJVc4ERmmd9V28d4m1Av9yoLSiNYnECpkhH4KuteHQ/keO3bq8mOgeKNtReTadHPVAjkq4sF4ZlsTUru7JNGmFv1yLsUWh4Ex0CgYEA4J972qFv+i//wjg3Q2YdvmCx7zT3SA4Fs+1vlcbW35iEQ96SQS5ToPl47+yev2j+rXswsyjKdW1t9PbgfmKSmxtbnbNyzX6u2RlbxwazMGIwGg8Z7ITWr9Y65PtKea3fsNBKiwR3jT97KB5wl/wJK5GvFYFt1M3cSKv5qQbsgu8CgYEAylz+i4Fbzk3uii290f8fkHiNudKWRoWAHu3sdBV0dFbkt4Ec5QZkUyb9aeLZbI4YDdNHo6+aAQCcOp4qU+7vgkLUSMIoTCK/I8N5iA9Ws3lvnLaVJJ8j64M+HV7A+zaRtKbPVDRBt4oWuzjMhBgCs0NPVa9BgpYmwqfltgN++7sCgYBWBl49pfQnofhWXoczpckgXxHmJafKjaw7c2R3vRYPve5xu6zRj7dxf/mEEV/euIxIzlQhWS7oeAdTeLUTUhcJlhmpNM9zyd+Wv3J5r6QylHgNktj/zwQVhXs6tM6Z+TAhHDRgN0695qD5BWdjnZ+5curV1qLEjC6gGlTcGg28OwKBgQDGr4uUuUvEQSwGK2cGOfFpzZOJcUPutcDXnU7dovsWBwLFUVVnYGE8aznAruQ++zyOxnS+N/mDJnA99XElu6EZSjhXv5oFNtBoctJuTnEYAhEd0v6YWE/SOqfP+mqLvEZPEsDZsf0cEc7Dv769qz1reJj6TfqKFpaz5Flb3g7dZQKBgQCfD4iTDLsCtdmZ7qENAQ26UYES/C+/cYbuPBnme3B7C14YeDXE1bVFk0GPxIwCisyiM0aayuM4o7kQFsF0ChV7XP5leTdGusZWACDnyP1vibAAnPde7fAqHiX4PZOYaKVBS0cCjZQfZHV/ilcD0EvYt6e61n+qozJfYDOVyimqIQ==}
+-application.security.authentication.jwt.access-token-validity-in-milliseconds=3600000
+-application.security.authentication.jwt.refresh-token-validity-in-milliseconds=${refresh_token_validity: 6000000}
+-
+-
+-#smtp details
+-spring.mail.host=smtp.gmail.com
+-spring.mail.port=587
+-spring.mail.username=solmazv1yeva@gmail.com
+-spring.mail.password=fskuvdykbdegkbse
+-spring.mail.properties.mail.smtp.auth=true
+-spring.mail.properties.mail.smtp.starttls.enable=true
+-spring.mail.properties.mail.smtp.starttls.required=true
+-#spring.mail.properties.mail.smtp.ssl.enable=true
+-#spring.mail.properties.mail.debug=true
+-
+-#datasource details
+-
+-logging.level.org.hibernate.SQL=DEBUG
+-spring.jpa.hibernate.ddl-auto=update
+-
+-
+Index: src/test/java/app/english_learning_app/EnglishLearningAppApplicationTests.java
+===================================================================
+diff --git a/src/test/java/app/english_learning_app/EnglishLearningAppApplicationTests.java b/src/test/java/app/english_learning_app/EnglishLearningAppApplicationTests.java
+deleted file mode 100644
+--- a/src/test/java/app/english_learning_app/EnglishLearningAppApplicationTests.java	
++++ /dev/null	
+@@ -1,13 +0,0 @@
+-package app.english_learning_app;
+-
+-import org.junit.jupiter.api.Test;
+-import org.springframework.boot.test.context.SpringBootTest;
+-
+-@SpringBootTest
+-class EnglishLearningAppApplicationTests {
+-
+-	@Test
+-	void contextLoads() {
+-	}
+-
+-}
+Index: .idea/compiler.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/compiler.xml b/.idea/compiler.xml
+--- a/.idea/compiler.xml	
++++ b/.idea/compiler.xml	(date 1724949872790)
+@@ -7,7 +7,6 @@
+         <sourceOutputDir name="target/generated-sources/annotations" />
+         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+         <outputRelativeToContentRoot value="true" />
+-        <module name="english-learning-app" />
+       </profile>
+     </annotationProcessing>
+   </component>
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+--- a/.idea/vcs.xml	
++++ b/.idea/vcs.xml	(date 1724950026837)
+@@ -1,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="$PROJECT_DIR$" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+Index: README.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/README.md b/README.md
+new file mode 100644
+--- /dev/null	(date 1724941173897)
++++ b/README.md	(date 1724941173897)
+@@ -0,0 +1,1 @@
++# english-learning-app
+\ No newline at end of file
+Index: pom.xml
+===================================================================
+diff --git a/pom.xml b/pom.xml
+deleted file mode 100644
+--- a/pom.xml	
++++ /dev/null	
+@@ -1,115 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+-	<modelVersion>4.0.0</modelVersion>
+-	<parent>
+-		<groupId>org.springframework.boot</groupId>
+-		<artifactId>spring-boot-starter-parent</artifactId>
+-		<version>3.3.2</version>
+-		<relativePath/> <!-- lookup parent from repository -->
+-	</parent>
+-	<groupId>app</groupId>
+-	<artifactId>english-learning-app</artifactId>
+-	<version>0.0.1-SNAPSHOT</version>
+-	<name>english-learning-app</name>
+-	<description>Demo project for Spring Boot</description>
+-	<url/>
+-	<licenses>
+-		<license/>
+-	</licenses>
+-	<developers>
+-		<developer/>
+-	</developers>
+-	<scm>
+-		<connection/>
+-		<developerConnection/>
+-		<tag/>
+-		<url/>
+-	</scm>
+-	<properties>
+-		<java.version>17</java.version>
+-	</properties>
+-	<dependencies>
+-		<dependency>
+-			<groupId>org.springframework.boot</groupId>
+-			<artifactId>spring-boot-starter-data-jpa</artifactId>
+-		</dependency>
+-		<dependency>
+-			<groupId>org.springframework.boot</groupId>
+-			<artifactId>spring-boot-starter-web</artifactId>
+-		</dependency>
+-		<dependency>
+-			<groupId>org.postgresql</groupId>
+-			<artifactId>postgresql</artifactId>
+-			<scope>runtime</scope>
+-		</dependency>
+-
+-		<dependency>
+-			<groupId>org.projectlombok</groupId>
+-			<artifactId>lombok</artifactId>
+-			<optional>true</optional>
+-		</dependency>
+-
+-
+-		<!--Swagger-->
+-		<dependency>
+-			<groupId>org.springdoc</groupId>
+-			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+-			<version>2.0.2</version>
+-		</dependency>
+-
+-		<dependency>
+-			<groupId>org.springframework.boot</groupId>
+-			<artifactId>spring-boot-starter-security</artifactId>
+-		</dependency>
+-
+-		<dependency>
+-			<groupId>io.jsonwebtoken</groupId>
+-			<artifactId>jjwt-api</artifactId>
+-			<version>0.10.7</version>
+-		</dependency>
+-		<dependency>
+-			<groupId>io.jsonwebtoken</groupId>
+-			<artifactId>jjwt-impl</artifactId>
+-			<version>0.10.7</version>
+-			<scope>runtime</scope>
+-		</dependency>
+-		<dependency>
+-			<groupId>io.jsonwebtoken</groupId>
+-			<artifactId>jjwt-jackson</artifactId>
+-			<version>0.10.7</version>
+-			<scope>runtime</scope>
+-		</dependency>
+-
+-		<dependency>
+-			<groupId>org.springframework.boot</groupId>
+-			<artifactId>spring-boot-starter-mail</artifactId>
+-		</dependency>
+-
+-		<dependency>
+-			<groupId>org.springframework.security</groupId>
+-			<artifactId>spring-security-core</artifactId>
+-		</dependency>
+-
+-		<dependency>
+-			<groupId>org.springframework.security</groupId>
+-			<artifactId>spring-security-config</artifactId>
+-			<version>6.2.2</version>
+-		</dependency>
+-		<dependency>
+-			<groupId>org.springframework.boot</groupId>
+-			<artifactId>spring-boot-starter-test</artifactId>
+-			<scope>test</scope>
+-		</dependency>
+-	</dependencies>
+-
+-	<build>
+-		<plugins>
+-			<plugin>
+-				<groupId>org.springframework.boot</groupId>
+-				<artifactId>spring-boot-maven-plugin</artifactId>
+-			</plugin>
+-		</plugins>
+-	</build>
+-
+-</project>
+Index: .gitignore
+===================================================================
+diff --git a/.gitignore b/.gitignore
+deleted file mode 100644
+--- a/.gitignore	
++++ /dev/null	
+@@ -1,33 +0,0 @@
+-HELP.md
+-target/
+-!.mvn/wrapper/maven-wrapper.jar
+-!**/src/main/**/target/
+-!**/src/test/**/target/
+-
+-### STS ###
+-.apt_generated
+-.classpath
+-.factorypath
+-.project
+-.settings
+-.springBeans
+-.sts4-cache
+-
+-### IntelliJ IDEA ###
+-.idea
+-*.iws
+-*.iml
+-*.ipr
+-
+-### NetBeans ###
+-/nbproject/private/
+-/nbbuild/
+-/dist/
+-/nbdist/
+-/.nb-gradle/
+-build/
+-!**/src/main/**/build/
+-!**/src/test/**/build/
+-
+-### VS Code ###
+-.vscode/
+Index: .mvn/wrapper/maven-wrapper.properties
+===================================================================
+diff --git a/.mvn/wrapper/maven-wrapper.properties b/.mvn/wrapper/maven-wrapper.properties
+deleted file mode 100644
+--- a/.mvn/wrapper/maven-wrapper.properties	
++++ /dev/null	
+@@ -1,19 +0,0 @@
+-# Licensed to the Apache Software Foundation (ASF) under one
+-# or more contributor license agreements.  See the NOTICE file
+-# distributed with this work for additional information
+-# regarding copyright ownership.  The ASF licenses this file
+-# to you under the Apache License, Version 2.0 (the
+-# "License"); you may not use this file except in compliance
+-# with the License.  You may obtain a copy of the License at
+-#
+-#   https://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing,
+-# software distributed under the License is distributed on an
+-# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+-# KIND, either express or implied.  See the License for the
+-# specific language governing permissions and limitations
+-# under the License.
+-wrapperVersion=3.3.2
+-distributionType=only-script
+-distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.7/apache-maven-3.9.7-bin.zip
+diff --git a/mvnw.cmd b/mvnw.cmd
+deleted file mode 100644
+index 6f779cff205443705643710736cb3d6ec05bd388..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+Hc$@<O00001
+
+diff --git a/mvnw b/mvnw
+deleted file mode 100644
+index d7c358e5a2aaaec502839631b5876ce50e4846cd..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+Hc$@<O00001
+
