@@ -7,7 +7,7 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Component;
 
 //@PropertySource(value = {"file:/C:/Users/eng-app-config.properties"})
-@PropertySource(value = {"file:///usr/eng-app-config.properties"} ,ignoreResourceNotFound = true)
+@PropertySource(value = {"file:/usr/eng-app-config.properties"} ,ignoreResourceNotFound = true)
 @Component
 @Getter
 @Setter
