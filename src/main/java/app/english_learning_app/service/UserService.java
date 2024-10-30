@@ -58,6 +58,11 @@ public class UserService implements IUserService {
     public ResponseEntity<GenericResponse> registerUser(UserRegisterByMailRequest userRegisterRequest) {
         try {
 
+
+
+            /* eger musterinin pin-siz setiri varsa hemin setir silinir cunki ugurlu qeydiiyyat sayilmir*/
+
+
             if (!service.mailValidatorMethod(userRegisterRequest.getEmail()).getStatusCode().is2xxSuccessful()) {
                 throw new RuntimeException("Invalid mail address");
             }
