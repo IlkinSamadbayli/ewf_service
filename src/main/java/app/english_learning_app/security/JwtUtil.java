@@ -28,10 +28,10 @@ public class JwtUtil {
         this.jwtExpirationInMs = jwtExpirationInMs;
     }
 
-    @Value("${application.security.authentication.jwt.refresh-token-validity-in-milliseconds}")
-    public void setRefreshExpirationDateInMs(int refreshExpirationDateInMs) {
-        this.refreshExpirationDateInMs = refreshExpirationDateInMs;
-    }
+//    @Value("${application.security.authentication.jwt.refresh-token-validity-in-milliseconds}")
+//    public void setRefreshExpirationDateInMs(int refreshExpirationDateInMs) {
+//        this.refreshExpirationDateInMs = refreshExpirationDateInMs;
+//    }
 
     public String generateToken(UserEntity userDetails) {
         Map<String, Object> claims = new HashMap<>();

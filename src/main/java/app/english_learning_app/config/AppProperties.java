@@ -17,8 +17,8 @@ public class AppProperties {
 
     @Value("${application.security.authentication.jwt.access-token-validity-in-milliseconds}")
     private Long jwtAccessTokenValidity;
-    @Value("${application.security.authentication.jwt.refresh-token-validity-in-milliseconds}")
-    private Long jwtRefreshTokenValidity;
+//    @Value("${application.security.authentication.jwt.refresh-token-validity-in-milliseconds}")
+//    private Long jwtRefreshTokenValidity;
     @Value("${spring.mail.host}")
     private String hostMail;
 

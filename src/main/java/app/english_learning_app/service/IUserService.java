@@ -1,28 +1,26 @@
 package app.english_learning_app.service;
 
 import app.english_learning_app.model.base.GenericResponse;
-import app.english_learning_app.model.dto.ChangePasswordDto;
 import app.english_learning_app.model.dto.request.*;
 import org.springframework.http.ResponseEntity;
 
 public interface IUserService {
-    ResponseEntity<GenericResponse> registerUser(UserRegisterByMailRequest userRegisterRequest);
+    ResponseEntity<GenericResponse> registerUser(UserRegisterRequestDto userRegisterRequestDto);
 
-    ResponseEntity<GenericResponse> login(UserLoginRequest userLoginRequest);
+    ResponseEntity<GenericResponse> login(UserLoginRequestDto userLoginRequestDto);
 
-    // ResponseEntity<GenericResponse> updateUser(int id, UserUpdateRequest userUpdateRequest);
-//
-//    ResponseEntity<GenericResponse> getUser(int id);
-//
-//    ResponseEntity<GenericResponse> getUsersAdmin();
+     ResponseEntity<GenericResponse> forgotPasswordOTP(String param, String notificationType);
 
-    ResponseEntity<GenericResponse> forgetPassword(ForgetPasswordRequest forgetPasswordRequest);
+      ResponseEntity<GenericResponse> setPassword(SetPasswordRequestDto setPasswordRequestDto);
 
-    ResponseEntity<GenericResponse> changePassword(ChangePasswordDto changePasswordDto);
-   ResponseEntity<GenericResponse> checkOtp(CheckOtpRequest checkOtpRequest);
+     String getVerificationToken(String email, String token);
 
-    ResponseEntity<GenericResponse> refreshToken(String refreshToken);
-    ResponseEntity<GenericResponse> updatePin(UserPinRequest userPinRequest);
+
+
+    ResponseEntity<GenericResponse> confirmToken(String email ,String token);
+
+
+    ResponseEntity<GenericResponse> invalidateUser(String  email);
 
     ResponseEntity<GenericResponse> validateMail(String mail);
 

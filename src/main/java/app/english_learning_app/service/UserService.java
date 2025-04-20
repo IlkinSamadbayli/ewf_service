@@ -1,34 +1,22 @@
 package app.english_learning_app.service;
 
-import app.english_learning_app.config.AppProperties;
-import app.english_learning_app.dao.entity.OtpEntity;
-import app.english_learning_app.dao.entity.RefreshTokenEntity;
+import app.english_learning_app.dao.entity.VerificationCodeEntity;
 import app.english_learning_app.dao.entity.UserEntity;
 import app.english_learning_app.model.base.GenericResponse;
-import app.english_learning_app.model.dto.ChangePasswordDto;
 import app.english_learning_app.model.dto.request.*;
 import app.english_learning_app.model.dto.response.ValidateMailResponse;
 import app.english_learning_app.model.enumclasses.UserRole;
-import app.english_learning_app.repository.OtpRepository;
-import app.english_learning_app.repository.RefreshTokenRepository;
 import app.english_learning_app.repository.UserRepository;
+import app.english_learning_app.repository.VerificationCodeRepository;
 import app.english_learning_app.security.JwtUtil;
-import app.english_learning_app.security.SecurityService;
-import app.english_learning_app.security.UserPrincipal;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cglib.core.Local;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.*;
 
 @Service
@@ -36,271 +24,125 @@ import java.util.*;
 @Slf4j
 public class UserService implements IUserService {
 
+
     @Autowired
     private AuthorizationService service;
-
     @Autowired
-    private AppProperties appProperties
-            ;
-
-    //@Value("${application.security.authentication.jwt.refresh-token-validity-in-milliseconds}")
-  //  private Long refreshTokenValidity;
     public final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
-    private final SecurityService securityService;
-    private final OtpRepository otpRepository;
-    private final RefreshTokenRepository refreshTokenRepository;
+    private final VerificationCodeRepository verificationCodeRepository;
     private final MailService mailService;
 
 
     @Override
-    public ResponseEntity<GenericResponse> registerUser(UserRegisterByMailRequest userRegisterRequest) {
+    public ResponseEntity<GenericResponse> registerUser(UserRegisterRequestDto userRegisterRequest) {
         try {
 
 
-
-            /* eger musterinin pin-siz setiri varsa hemin setir silinir cunki ugurlu qeydiiyyat sayilmir*/
-
-
-            if (!service.mailValidatorMethod(userRegisterRequest.getEmail()).getStatusCode().is2xxSuccessful()) {
-                throw new RuntimeException("Invalid mail address");
-            }
-            log.info(userRegisterRequest.toString());
+//            if (!validateMail(userRegisterRequest.getEmail()).getBody().getSuccess()) {
+//                throw new RuntimeException("Invalid mail address");
+//            }
             Optional<UserEntity> user = userRepository
                     .findByUsernameIgnoreCaseOrEmail(userRegisterRequest.getUserName(), userRegisterRequest.getEmail());
-            if (user.isPresent())
-                return ResponseEntity.status(HttpStatus.OK)
-                        .body(new GenericResponse(false, "Bu %s istifadəçi adı və ya %s mail artıq istifadə edilmişdir!!!"
-                                .formatted(userRegisterRequest.getUserName(), userRegisterRequest.getEmail())));
+            if(user.isPresent()) {
+                log.info("user register " , user);
+                if (user.get().getIsValid()) {
+                    return ResponseEntity.status(HttpStatus.OK)
+                            .body(new GenericResponse(false, "This %s username or %s email has  already been used"
+                                    .formatted(userRegisterRequest.getUserName(), userRegisterRequest.getEmail())));
+                } else {
+                    userRepository.delete(user.get());
+                }
+            }
 
-            UserEntity userEntity = userRepository.save(UserEntity.builder()
+            UserEntity userEntity  = UserEntity.builder()
                     .fullName(userRegisterRequest.getUserName())
                     .username(userRegisterRequest.getUserName())
-                    .password(passwordEncoder.encode(userRegisterRequest.getPassword()))
-                    .phone(null)
                     .email(userRegisterRequest.getEmail())
                     .role(UserRole.ROLE_USER)
-                    .isActive(true)
+                    .isActive(false)
                     .isFirstTimeRegister(true)
-                    .build());
+                    .deviceId(userRegisterRequest.getDeviceId())
+                    .isValid(false)
+                    .build();
 
 
-            otpRepository.findByUserIdAndStatus(userEntity.getId(), true).ifPresent(it -> {
-                it.setStatus(false);
-                otpRepository.save(it);
-            });
-
+            userRepository.save(userEntity);
+          //  String code = UUID.randomUUID().toString();
 
             Random random = new Random();
-            String otp = String.format("%06d", random.nextInt(10000));
-            mailService.sendEmail(userRegisterRequest.getEmail(), "Registry Otp", otp);
+            String code = String.format("%06d", random.nextInt(10000));
 
-            otpRepository.save(OtpEntity.builder().code(otp).insert_date(LocalDateTime.now())
-                    .status(true).userEntity(userEntity).build());
+            VerificationCodeEntity request =  VerificationCodeEntity.builder()
+                    .createDate(Calendar.getInstance().getTime())
+                    .duration(120)
+                    .code(code)
+                    .email(userRegisterRequest.getEmail())
+                    .build();
+
+
+            verificationCodeRepository.save(request);
+//            mailService.sendEmail(request.getEmail(), "Registration" ,
+//                    baseUrl + "/confirmToken?email=" +userRegisterRequest.getEmail() + "&token=" + code);
+            mailService.sendEmail(request.getEmail() ,"Registration" ,"Your registration otp :" + code);
             return ResponseEntity.status(HttpStatus.OK).body(
                     new GenericResponse(true, "SUCCESS"));
         } catch (Exception e) {
+            log.error("error" + e);
             return ResponseEntity.status(HttpStatus.OK).body(
                     new GenericResponse(false, e.getMessage()));
         }
     }
 
-    @Override
-    public ResponseEntity<GenericResponse> checkOtp(CheckOtpRequest checkOtpRequest) {
-        try {
-
-            UserEntity user = userRepository.findByEmail(checkOtpRequest.getEmail()).get();
-            OtpEntity otpEntity = otpRepository.findByUserIdAndStatus(user.getId(), true).get();
-
-            otpEntity.setRetryCount(otpEntity.getRetryCount() + 1);
-            otpRepository.save(otpEntity);
-
-            if (!otpEntity.getCode().equals(checkOtpRequest.getOtp())) {
-                return ResponseEntity
-                        .status(HttpStatus.BAD_REQUEST).body
-                                (new GenericResponse(false, "Yanlş kod daxil edilib"));
-            }
-
-
-            return ResponseEntity
-                    .status(HttpStatus.OK).body
-                            (new GenericResponse(true, "SUCCESS"));
-
-        } catch (Exception e) {
-            log.info(e.getMessage());
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-                    new GenericResponse(false, "Xəta baş verdi !!!"));
-        }
-    }
 
     @Override
-    public ResponseEntity<GenericResponse> login(UserLoginRequest userLoginRequest) {
+    public ResponseEntity<GenericResponse> login(UserLoginRequestDto userLoginRequestDto) {
         try {
-            Optional<UserEntity> user = userRepository.findByUsernameIgnoreCaseOrEmail(userLoginRequest.getUsername()
-                    , userLoginRequest.getUsername());
+            Optional<UserEntity> user = userRepository.findByUsernameIgnoreCaseOrEmail(userLoginRequestDto.getUsername()
+                    , userLoginRequestDto.getUsername());
             if (user.isPresent()) {
-                if (!user.get().isActive())
-                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                            new GenericResponse(false, "Istifadəçi aktiv deyil !!!"));
+                if (!user.get().isActive() || !user.get().getIsValid() )
+                    return ResponseEntity.status(HttpStatus.OK).body(
+                            new GenericResponse(false, "User is not active"));
 
-                if (user.get().getPin()==null) {
-                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                            new GenericResponse(false, "Pin set olunmayib !!!"));
-                }
 
-                boolean iscorrect = passwordEncoder.matches(userLoginRequest.getPassword(), user.get().getPassword());
+                boolean iscorrect = passwordEncoder.matches(userLoginRequestDto.getPassword(), user.get().getPassword());
                 if (iscorrect) {
                     HashMap<String, String> resp = new HashMap<>();
                     String newToken = jwtUtil.generateToken(user.get());
                     resp.put("token", newToken);
-                    Optional<RefreshTokenEntity> refreshTokenOpt = refreshTokenRepository.findRefreshTokenByUser(user.get());
-                    if (refreshTokenOpt.isPresent()) {
-                        updateToken(refreshTokenOpt.get());
-                        resp.put("refreshtoken", refreshTokenOpt.get().getToken());
-                    } else {
-                        var refreshToken = refreshTokenRepository.save(
-                                RefreshTokenEntity.builder()
-                                        .token(UUID.randomUUID().toString())
-                                        .user(user.get())
-                                        .expiration(ZonedDateTime.now().plusMinutes(appProperties.getJwtRefreshTokenValidity()))
-                                        .build());
-                        resp.put("refreshtoken", refreshToken.getToken());
-                    }
+                    resp.put("email" ,user.get().getEmail());
+                    resp.put("username" ,user.get().getUsername());
+
+
+                  //  Optional<RefreshTokenEntity> refreshTokenOpt = refreshTokenRepository.findRefreshTokenByUser(user.get());
+//                    if (refreshTokenOpt.isPresent()) {
+//                        updateToken(refreshTokenOpt.get());
+//                        resp.put("refreshtoken", refreshTokenOpt.get().getToken());
+//                    } else {
+//                        var refreshToken = refreshTokenRepository.save(
+//                                RefreshTokenEntity.builder()
+//                                        .token(UUID.randomUUID().toString())
+//                                        .user(user.get())
+//                                        .expiration(ZonedDateTime.now().plusMinutes(appProperties.getJwtRefreshTokenValidity()))
+//                                        .build());
+//                        resp.put("refreshtoken", refreshToken.getToken());
+//                    }
                     return ResponseEntity.status(HttpStatus.OK).body(
                             new GenericResponse(true, "SUCCESS", resp));
                 }
 
             }
             return ResponseEntity.status(HttpStatus.OK).body(
-                    new GenericResponse(false, "Istifadəçi adı və ya parol səhvdir !!!"));
+                    new GenericResponse(false, "Username or pin is wrong !!!"));
         } catch (Exception e) {
             log.info(e.getMessage());
             return ResponseEntity.status(HttpStatus.OK).body(
-                    new GenericResponse(false, "Xəta baş verdi !!!"));
+                    new GenericResponse(false, "INTERNAL ERROR"));
         }
     }
 
-
-    @Override
-    public ResponseEntity<GenericResponse> forgetPassword(ForgetPasswordRequest forgetPasswordRequest) {
-        try {
-            if (!service.mailValidatorMethod(forgetPasswordRequest.getEmail()).getStatusCode().is2xxSuccessful()) {
-                throw new RuntimeException("Invalid mail address");
-            }
-            Optional<UserEntity> userEntityOptional = userRepository.findByEmail(forgetPasswordRequest.getEmail());
-            if (userEntityOptional.isEmpty())
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                        new GenericResponse(false, "İstifadəçi adı mövcud deyil!"));
-
-
-
-            userEntityOptional.ifPresent(user -> {
-                user.setPin(null);
-                user.setIsFirstTimeRegister(false);
-                userRepository.save(user);
-            });
-
-            otpRepository.findByUserIdAndStatus(userEntityOptional.get().getId(), true).ifPresent(it -> {
-                it.setStatus(false);
-                otpRepository.save(it);
-            });
-
-            Random random = new Random();
-            String otp = String.format("%06d", random.nextInt(10000));
-            OtpEntity otpEntity = new OtpEntity();
-            otpEntity.setUserEntity(userEntityOptional.get());
-            otpEntity.setCode(otp);
-            otpEntity.setInsert_date(LocalDateTime.now());
-            otpEntity.setStatus(true);
-            otpRepository.save(otpEntity);
-
-            HashMap<String, String> resp = new LinkedHashMap<>();
-            String email = userEntityOptional.get().getEmail();
-            resp.put("email", email);
-            resp.put("otp", otp);
-            mailService.sendEmail(email, "English Learning with Farid şifrə yeniləmə", "Sizin otp şifrəniz : " + otp);
-
-            return ResponseEntity.status(HttpStatus.OK).body(
-                    new GenericResponse(true, "SUCCESS", resp));
-        } catch (Exception e) {
-            log.info(e.getMessage());
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-                    new GenericResponse(false, "Xəta baş verdi !!!"));
-        }
-
-    }
-
-    @Override
-    public ResponseEntity<GenericResponse> changePassword(ChangePasswordDto changePasswordDto) {
-        Optional<UserEntity> userEntity = userRepository.findByEmail(changePasswordDto.getEmail());
-        if (userEntity.isEmpty())
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                    new GenericResponse(false, "İstifadəçi adı mövcud deyil!"));
-
-
-        userEntity.ifPresent(user -> {user.setPassword(passwordEncoder.encode(changePasswordDto.getPassword()));
-        userRepository.save(user);});
-
-        return ResponseEntity.status(HttpStatus.OK).body(
-                new GenericResponse(true ,"SUCCESS"));
-    }
-
-    @Override
-    public ResponseEntity<GenericResponse> refreshToken(String refreshtoken) {
-        try {
-            Optional<RefreshTokenEntity> refreshTokenOpt = refreshTokenRepository.findRefreshTokenByToken(refreshtoken.strip());
-            if (!refreshTokenOpt.isPresent())
-                return ResponseEntity.status(HttpStatus.OK).body(
-                        new GenericResponse(false, "Refresh token %s tapılmadı".formatted(refreshtoken)));
-            if (refreshTokenOpt.get().getExpiration().isBefore(ZonedDateTime.now(ZoneId.systemDefault()))) {
-                refreshTokenRepository.deleteRefreshTokenByUser(refreshTokenOpt.get().getUser());
-                return ResponseEntity.status(HttpStatus.OK).body(
-                        new GenericResponse(false, "Refresh token %s  is expired ".formatted(refreshtoken)));
-            }
-
-            HashMap<String, String> resp = new HashMap<>();
-            String newtoken = jwtUtil.generateToken(refreshTokenOpt.get().getUser());
-            resp.put("token", newtoken);
-            resp.put("refreshtoken", refreshtoken);
-            updateToken(refreshTokenOpt.get());
-            return ResponseEntity.status(HttpStatus.OK).body(
-                    new GenericResponse(true, "SUCCESS", resp));
-        } catch (Exception e) {
-            log.info(e.getMessage());
-            return ResponseEntity.status(HttpStatus.OK).body(
-                    new GenericResponse(false, "Xəta baş verdi !!!"));
-        }
-    }
-
-    @Override
-    public ResponseEntity<GenericResponse> updatePin(UserPinRequest userPinRequest) {
-
-        try {
-            UserEntity user = userRepository.findByEmail(userPinRequest.getEmail()).get();
-            user.setPin(userPinRequest.getPin());
-            userRepository.save(user);
-
-
-            if (user.getIsFirstTimeRegister()){
-                mailService.sendEmail(userPinRequest.getEmail(), "Successful Register", "Tebrikler! Siz ugurla qeydiyyatdan kecdiniz");
-            }
-            else {
-                mailService.sendEmail(userPinRequest.getEmail(), "Password successfully changed", "Sifrenin yenilenmesi ugurla basa catdi");
-            }
-
-
-            return ResponseEntity.status(HttpStatus.OK).body(
-                    new GenericResponse(true, "Pin ugurla set olundu"));
-
-
-        } catch (Exception e) {
-            log.info(e.getMessage());
-            return ResponseEntity.status(HttpStatus.OK).body(
-                    new GenericResponse(false, "Xəta baş verdi !!!"));
-        }
-
-    }
 
     @Override
     public ResponseEntity<GenericResponse> validateMail(String mail) {
@@ -311,7 +153,8 @@ public class UserService implements IUserService {
                 return ResponseEntity.status(HttpStatus.OK).body(
                         new GenericResponse(true, "Valid mail"));
             } else {
-                throw new RuntimeException("Invalid mail");
+                return ResponseEntity.status(HttpStatus.OK).body(
+                        new GenericResponse(false, "Invalid mail"));
             }
         } catch (Exception exception) {
 
@@ -322,8 +165,109 @@ public class UserService implements IUserService {
 
     }
 
-    private void updateToken(RefreshTokenEntity refreshToken) {
-        refreshToken.setExpiration(ZonedDateTime.now(ZoneId.systemDefault()).plusMinutes(appProperties.getJwtRefreshTokenValidity()));
-        refreshTokenRepository.save(refreshToken);
+
+
+    @Override
+    public ResponseEntity<GenericResponse> forgotPasswordOTP(String param, String notificationType) {
+        try {
+            VerificationCodeEntity request = new VerificationCodeEntity();
+            request.setCreateDate(Calendar.getInstance().getTime());
+            request.setDuration(120);
+
+            if (notificationType.equalsIgnoreCase("Email")) {
+                //  String code = UUID.randomUUID().toString();
+                Random random = new Random();
+                String code = String.format("%06d", random.nextInt(10000));
+                request.setCode(code);
+                request.setEmail(param);
+                UserEntity userEntity = userRepository.findByEmail(param).get();
+                if (userEntity != null) {
+                    request.setUserEntity(userEntity);
+
+                    verificationCodeRepository.save(request);
+//               mailService.sendEmail(request.getEmail(), "Forget Password" ,baseUrl + "/resetPassword?email="
+//                       + param + "&token=" + code);
+
+                    mailService.sendEmail(request.getEmail(), "Forget Password", "Your otp code:" + code);
+                }
+            }
+
+
+            return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(true, "SUCCESS"));
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(false,"INTERNAL ERROR" ));
+
+        }
+    }
+
+
+    @Override
+    public ResponseEntity<GenericResponse> setPassword(SetPasswordRequestDto setPasswordRequestDto) {
+
+        Optional<UserEntity> user = userRepository.findByEmail(setPasswordRequestDto.getEmail());
+        if (user.isPresent()) {
+            UserEntity userEntity = user.get();
+          //  if(userEntity.getIsValid()) {////bura duzgun deyil
+                userEntity.setPassword(passwordEncoder.encode(setPasswordRequestDto.getPassword()));
+                userEntity.setActive(true);
+                userEntity.setIsValid(true);
+                userRepository.save(userEntity);
+                return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(true, "OK"));
+//            }else{
+//                return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(false,
+//                        "User set pin wasn't completed"));
+//
+//            }
+        }
+
+       return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(false ,"Password could not be set"));
+    }
+
+
+
+
+
+    @Override
+    public String getVerificationToken(String email, String token) {
+        Optional<VerificationCodeEntity> response = verificationCodeRepository.findByEmailAndCode(email, token);
+        if (response.isPresent()) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(response.get().getCreateDate());
+            calendar.add(Calendar.SECOND, response.get().getDuration());
+            Date currentTime = Calendar.getInstance().getTime();
+            if (currentTime.after(calendar.getTime())) {
+                return "Expired";
+            }
+            return "Valid";
+        }
+
+        return "Invalid";
+    }
+
+    @Override
+    public ResponseEntity<GenericResponse> confirmToken(String email, String token) {
+        if( getVerificationToken(email ,token).equals("Valid")){
+
+           return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(true ,"OK"));
+       };
+        return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(false ,"Token is not valid"));
+    }
+
+    @Override
+    public ResponseEntity<GenericResponse> invalidateUser(String email) {
+
+        Optional<UserEntity> user = userRepository.findByEmail(email);
+
+
+        if (user.isPresent()){
+            UserEntity userEntity = user.get();
+            userEntity.setIsValid(false);
+            userRepository.save(userEntity);
+            return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(true ,"OK"));
+
+        }
+
+        return ResponseEntity.status(HttpStatus.OK).body(new GenericResponse(false ,"INTERNAL ERROR"));
+
     }
 }

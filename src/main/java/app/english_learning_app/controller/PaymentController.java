@@ -5,19 +5,20 @@ import app.english_learning_app.model.dto.request.StripePriceRequest;
 import app.english_learning_app.model.dto.request.StripeProductRequest;
 import app.english_learning_app.service.PaymentService;
 import app.english_learning_app.service.StripeIntegrationService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/")
+@RequestMapping("/api/payment/")
 public class PaymentController {
 
 
     private final PaymentService service;
 
-
+    @Operation(hidden = true)
     @PostMapping("create_product")
     public ResponseEntity<String> createProduct(@RequestBody StripeProductRequest request) {
         return service.createProduct(request);

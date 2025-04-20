@@ -41,24 +41,10 @@ public class SecurityConfig {
             "/v2/api-docs",
             "/webjars/**",
             "/get-base-64/**"
-            ,"/get-all-list" ,"/api/v1/admin/send-sms" ,"/api/v1/**"
+            ,"/get-all-list" ,"/api/v1/admin/send-sms" ,"/api/v1/**" ,"/redirect/**"
 
     };
-//    @Bean
-//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-//        http.cors().disable()
-//                .authorizeHttpRequests((auth) -> auth
-//                        .requestMatchers(AUTH_WHITELIST).permitAll().anyRequest().authenticated()
-//
-//
-//                )
-//                .addFilterBefore(authenticationFilter , UsernamePasswordAuthenticationFilter.class)
-//
-//                ;
-//
-//
-//        return http.build();
-//    }
+
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -89,10 +75,6 @@ public class SecurityConfig {
     }
 
 
-//    @Bean
-//    public PasswordEncoder passwordEncoder() {
-//        return new BCryptPasswordEncoder();
-//    }
 
 
 }

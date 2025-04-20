@@ -7,23 +7,28 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "otp")
-public class OtpEntity {
+@Table(name = "verification_code")
+public class VerificationCodeEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private long id;
+    private String email;
+    private String mobile;
     private String code;
-    @Column(name = "insertDate")
-    private LocalDateTime insert_date;
-    private Boolean status;
-    private int retryCount = 0;
-    @ManyToOne(fetch = FetchType.EAGER , cascade ={ CascadeType.PERSIST ,CascadeType.REMOVE ,CascadeType.MERGE})
+
+    @Column(name = "creation_date")
+    private Date createDate;
+
+    private int duration = 60;
+
+    @ManyToOne(fetch = FetchType.EAGER , cascade ={ CascadeType.PERSIST ,CascadeType.REMOVE ,CascadeType.MERGE })
     @JoinColumn(name = "user_id" ,referencedColumnName = "id")
     UserEntity userEntity;
 

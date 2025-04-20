@@ -25,27 +25,24 @@ public class UserEntity implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Long id;
+    private Integer id;
     @Column(name = "user_name")
     private String username;
     @Column(name = "password")
     @JsonIgnore
     private String password;
-    @Column(name = "full_name")
     private String fullName;
     private String email;
     @Column(name = "token")
     private String token;
-    @Column(name = "phone")
     private String phone;
-    @Column(name = "is_active")
     private boolean isActive;
 
     @Column(name = "device_id")
     private String deviceId;
 
     @JsonIgnore
-    private String pin;
+    private Boolean isValid;
 
     @JsonIgnore
     private Boolean isFirstTimeRegister;
@@ -54,6 +51,8 @@ public class UserEntity implements UserDetails {
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
+    @OneToMany( cascade ={ CascadeType.PERSIST ,CascadeType.REMOVE ,CascadeType.MERGE } ,mappedBy = "userEntity")
+    private List<VerificationCodeEntity> verificationCodeEntity;
 
 
     @Override
