@@ -1890,7 +1890,7 @@ deleted file mode 100644
 @@ -1,39 +0,0 @@
 -spring.application.name=english-learning-app
 -server.servlet.context-path=/english-learning-app
--#external.config.location=/C:/Users/eng-app-config.properties
+-#external.config.location=D:/eng-app-config.properties
 -#spring.config.import=${external.config.location}
 -
 -
