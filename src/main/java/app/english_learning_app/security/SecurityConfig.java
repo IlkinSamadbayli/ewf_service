@@ -41,7 +41,10 @@ public class SecurityConfig {
             "/v2/api-docs",
             "/webjars/**",
             "/get-base-64/**"
-            ,"/get-all-list" ,"/api/v1/admin/send-sms" ,"/api/v1/**" ,"/redirect/**"
+            ,"/get-all-list" ,"/api/v1/admin/send-sms" ,"/api/v1/**" ,"/redirect/**",    "/english-learning-app/api/v1/**", // ⬅️ bunu əlavə et
+            "/english-learning-app/api/v1/register",
+            "/english-learning-app/api/v1/login",
+            "/english-learning-app/api/v1/invalidate-user"
 
     };
 
@@ -51,13 +54,10 @@ public class SecurityConfig {
         http
                 .csrf().disable()
                 .authorizeHttpRequests()
-              //  .requestMatchers("/exam-ws/v1/admin/**").hasAnyRole("ADMIN")
-                .requestMatchers(AUTH_WHITELIST).permitAll()
-                .anyRequest().authenticated()
+                .anyRequest().permitAll() // ⬅️ bütün endpoint-ləri açıq et
                 .and().cors().configurationSource(corsConfigurationSource())
                 .and().addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class)
-                .exceptionHandling().authenticationEntryPoint(jwtAuthenticationEntryPoint)
-        ;
+                .exceptionHandling().authenticationEntryPoint(jwtAuthenticationEntryPoint);
 
         return http.build();
     }
